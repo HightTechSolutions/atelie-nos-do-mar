@@ -12,7 +12,7 @@ import { pieceImage } from '../lib/media';
 <Base>
   <main class="wrap">
     <header class="top">
-      <Logo size={88} />
+      <Logo size={88} decorative />
       <h1>{site.name}</h1>
       <p class="hand tagline">{site.tagline}</p>
       <a class="btn" href={site.dmUrl} target="_blank" rel="noopener">Encomende pela DM</a>
@@ -26,9 +26,9 @@ import { pieceImage } from '../lib/media';
             <li>
               <div class="media">
                 {cover ? (
-                  <Image src={cover} alt={piece.name} widths={[400, 800]} sizes="(min-width: 48rem) 25vw, 50vw" />
+                  <Image src={cover} alt="" widths={[400, 800, 1200]} sizes="(min-width: 72rem) 17rem, (min-width: 34rem) 50vw, 100vw" />
                 ) : (
-                  <PiecePlaceholder colors={piece.colors} label={piece.name} />
+                  <PiecePlaceholder colors={piece.colors} label={piece.name} id={piece.slug} />
                 )}
               </div>
               <h2>{piece.name}</h2>

@@ -2,12 +2,15 @@
 // Illustrated stand-in for a piece without a photo: a crochet-like texture
 // in the piece's colors. Disappears as soon as a photo is added to the data.
 interface Props {
-  colors: string[];
+  /** First color fills the bag, the second draws the stitches. */
+  colors: readonly string[];
   label: string;
+  /** Unique per page: the piece slug. */
+  id: string;
 }
-const { colors, label } = Astro.props;
-const [a, b = a] = colors;
-const id = `p-${Math.random().toString(36).slice(2, 8)}`;
+const { colors, label, id: slug } = Astro.props;
+const [a = 'var(--pink)', b = a] = colors;
+const id = `p-${slug}`;
 ---
 
 <svg class="placeholder" viewBox="0 0 300 400" role="img" aria-label={`Ilustração provisória: ${label}`}>

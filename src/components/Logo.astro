@@ -4,8 +4,10 @@
 interface Props {
   size?: number;
   class?: string;
+  /** Hide from screen readers when the name is already next to it. */
+  decorative?: boolean;
 }
-const { size = 96, class: className } = Astro.props;
+const { size = 96, class: className, decorative = false } = Astro.props;
 ---
 
 <svg
@@ -13,8 +15,9 @@ const { size = 96, class: className } = Astro.props;
   width={size}
   height={size}
   viewBox="0 0 120 120"
-  role="img"
-  aria-label="Logo do Ateliê Nós do Mar"
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : 'Logo do Ateliê Nós do Mar'}
+  aria-hidden={decorative ? 'true' : undefined}
 >
   <circle cx="60" cy="60" r="58" fill="var(--orange)"></circle>
   <text

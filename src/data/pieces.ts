@@ -1,5 +1,5 @@
 // The pieces shown in the gallery. To add one:
-// 1. drop the photo(s) in src/assets/pieces/ (jpg, png, webp or avif)
+// 1. drop the photo(s) in src/assets/pieces/ (jpg, png, webp or avif; convert iPhone HEIC to jpg)
 // 2. add an entry below with the file names in `photos`
 // A piece with no photo yet shows an illustrated placeholder in its colors.
 
