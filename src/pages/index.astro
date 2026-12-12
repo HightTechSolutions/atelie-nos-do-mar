@@ -24,7 +24,7 @@ import { pieceImage } from '../lib/media';
           const cover = piece.photos[0] && pieceImage(piece.photos[0]);
           return (
             <li>
-              <div class="media">
+              <div class="media card">
                 {cover ? (
                   <Image src={cover} alt="" widths={[400, 800, 1200]} sizes="(min-width: 72rem) 17rem, (min-width: 34rem) 50vw, 100vw" />
                 ) : (
@@ -49,11 +49,12 @@ import { pieceImage } from '../lib/media';
     text-align: center;
   }
   h1 {
-    font-size: clamp(2.75rem, 9vw, 6rem);
+    font-size: clamp(2.75rem, 10vw, 7rem);
+    text-transform: uppercase;
   }
   .tagline {
     font-size: 1.75rem;
-    color: var(--raspberry);
+    color: var(--brown);
   }
   .grid {
     list-style: none;
@@ -65,9 +66,6 @@ import { pieceImage } from '../lib/media';
   }
   .media {
     aspect-ratio: 3 / 4;
-    border-radius: var(--radius);
-    overflow: hidden;
-    background: var(--sand-deep);
   }
   .media :global(img) {
     width: 100%;

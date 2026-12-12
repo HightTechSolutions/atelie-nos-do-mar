@@ -19,37 +19,39 @@ export interface Piece {
   material: string;
 }
 
+// Placeholder entries named after her real pieces (photos in materiais/whatsapp,
+// still to be curated in issue #5).
 export const pieces: Piece[] = [
   {
-    slug: 'bolsa-framboesa',
-    name: 'Bolsa Framboesa',
-    text: 'Fio de malha vermelho, alça curta e trama fechada. Vai do café ao fim de tarde.',
+    slug: 'marrom-charme',
+    name: 'Marrom Charme',
+    text: 'Marrom de terra, trama fechada e alça firme. Vai com tudo, todo dia.',
     photos: [],
-    colors: ['#c2123f', '#8f0d2e'],
+    colors: ['#6b4429', '#a47c5b'],
     material: 'fio de malha',
   },
   {
-    slug: 'alca-mare-rosa',
-    name: 'Alça Maré Rosa',
-    text: 'Alça trançada em tons de rosa, para trocar a cara da bolsa que você já tem.',
+    slug: 'preto-argola',
+    name: 'Preto com Argola',
+    text: 'Preta, com argolas prateadas segurando a alça trançada.',
     photos: [],
-    colors: ['#f2a7b8', '#f8d3d9'],
-    material: 'crochê',
-  },
-  {
-    slug: 'bolsa-por-do-sol',
-    name: 'Bolsa Pôr do Sol',
-    text: 'Laranja quente com detalhes em rosa. Cabe o essencial e mais um pouco.',
-    photos: [],
-    colors: ['#f7941d', '#f2a7b8'],
+    colors: ['#1b1713', '#57493f'],
     material: 'fio de malha',
   },
   {
-    slug: 'bolsa-areia',
-    name: 'Bolsa Areia',
-    text: 'Bege clarinho, alça longa. Combina com tudo, principalmente com o mar.',
+    slug: 'musgo',
+    name: 'Musgo',
+    text: 'Verde musgo, cor favorita da casa. Leve e com cara de fim de tarde.',
     photos: [],
-    colors: ['#e3cdb3', '#c9ad8c'],
+    colors: ['#5a6b35', '#3e4a22'],
     material: 'crochê',
+  },
+  {
+    slug: 'moranguete',
+    name: 'Moranguete',
+    text: 'Vermelho e rosa trançados, a mais doce do ateliê.',
+    photos: [],
+    colors: ['#c2123f', '#f2a7b8'],
+    material: 'fio de malha',
   },
 ];

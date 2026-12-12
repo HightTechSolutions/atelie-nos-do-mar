@@ -3,7 +3,7 @@
 Team rules come from the `hightech` plugin (harness repo). This file holds only what is specific to this project: keep it short, it is read in every session. Talk to Rafa in Portuguese; site copy is in Portuguese (Brazilian audience).
 
 ## What this is
-A gift from Rafa to his girlfriend, who runs the crochet atelier **Ateliê Nós do Mar** (https://www.instagram.com/atelienosdomar/). Two deliverables:
+A gift from Rafa to his girlfriend, Sarah Fernandes, who runs the crochet atelier **Ateliê Nós do Mar** (https://www.instagram.com/atelienosdomar/). Two deliverables:
 1. A **showcase website**: simple, modern, chic, "designer" level, in the style of her Instagram, to promote her work. Rafa will host it on the web. She will keep updating it with Rafa through Claude (new photos, videos, pieces), so adding content must be trivial.
 2. A **visual recording manual** for her new filming kit (tripod, light, iPhone). The first version was rejected; see `docs/specs/001-manual-gravacao/spec.md`.
 
@@ -12,14 +12,16 @@ It is a project in the HighTech workspace, not a harness plugin.
 ## Status (12/12/2026)
 - Repo: https://github.com/HightTechSolutions/atelie-nos-do-mar (private, created from the template). Issues #1 to #8 on the org board (P0: #1 skeleton, #2 page, #3 manual v2).
 - #1 (Astro skeleton) done on branch `1-esqueleto-astro`: config, base layout, brand tokens, fonts, `src/data/pieces.ts` with placeholder pieces.
-- Next: #2 (one-page site + animations) and #3 (manual v2 at `/manual`), one session each. Waiting on Rafa: her photos/videos, name/story, domain (#5, #8).
+- Neo-brutalist direction, Sarah's palette and story recorded (12/12). Logo concepts in `docs/brand/`; favorite = 3 (Estrela), color still open.
+- Raw photos/videos in `materiais/` (git-ignored, videos muted). Next: #2 (one-page site + animations), #3 (manual v2), #5 (curate photos).
 
 ## Stack
 - Astro (static output, zero JS by default, `astro:assets` image optimization, content via a data file)
 - React via `@astrojs/react` only where interactivity is needed (`client:visible` islands); `@gsap/react` `useGSAP` inside them
 - GSAP (ScrollTrigger, SplitText, DrawSVG: all GSAP plugins are free and ship in the `gsap` npm package)
 - Lenis smooth scroll driven by the GSAP ticker (`autoRaf: false`, `lenis.on('scroll', ScrollTrigger.update)`, `gsap.ticker.lagSmoothing(0)`, import `lenis/dist/lenis.css`)
-- Fonts self-hosted via Fontsource: `@fontsource-variable/fraunces` (display serif), `@fontsource-variable/manrope` (text), `@fontsource/caveat` (handwritten accents)
+- Fonts self-hosted via Fontsource: `@fontsource/archivo-black` (display), `@fontsource-variable/manrope` (text), `@fontsource/caveat` (handwritten accents)
+- Look: handmade neo-brutalism in Sarah's colors (moss + brown lead, dark orange accent). See `docs/decisions/0001-neo-brutalism.md`
 
 ## How to run
 ```
@@ -34,6 +36,7 @@ Must work on Windows, macOS and Linux (team rule).
 - Respect `prefers-reduced-motion`: every animation needs a no-motion fallback.
 - Pieces/photos come from one data file so new items need no layout changes.
 - Never download her Instagram media without asking Rafa; prefer originals she sends.
+- Raw media stays in `materiais/` (git-ignored, personal and heavy); only curated, resized copies go to `src/assets/pieces/`.
 - Copy is warm and short, never condescending (Rafa's feedback on the first manual).
 
 ## Code map
@@ -44,7 +47,8 @@ Must work on Windows, macOS and Linux (team rule).
 
 ## Where things are
 Root holds only `README.md` and this file; documentation lives in `docs/`.
-- Requirements, brand, content: `docs/requirements.md`
+- Requirements, brand, Sarah's story and colors: `docs/requirements.md`
+- Logo concepts: `docs/brand/logo-concepts.html`
 - Architecture and decisions: `docs/architecture.md`, `docs/decisions/`
 - Recording manual (brief + feedback + kit bought): `docs/specs/001-manual-gravacao/spec.md`
 - Deploy: `docs/deploy.md`

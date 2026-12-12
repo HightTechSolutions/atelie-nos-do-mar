@@ -1,23 +1,33 @@
-/* Brand tokens: colors read from her Instagram (see docs/requirements.md, Brand). */
 :root {
-  --sand: #f6efe6;        /* warm off-white page background */
-  --sand-deep: #ecdfcf;   /* cards, quiet blocks */
-  --ink: #1d1714;         /* text, the black of the logo stroke */
-  --ink-soft: #5b4d45;    /* secondary text (AA on --sand) */
-  --orange: #f7941d;      /* logo circle */
-  --raspberry: #c2123f;   /* crimson yarn */
-  --pink: #f2a7b8;        /* pink yarn */
-  --blush: #f8d3d9;       /* light pink fills */
-  --sea: #2f5d62;         /* "do Mar": a deep sea accent, used sparingly */
+  /* Palette: Sarah's favorite colors lead (moss green + brown), the darker
+     orange of her logo is the accent, black and white are the base. Pink and
+     raspberry (from her first posts) are small details only. See docs/requirements.md. */
+  --paper: #f7f3ec;       /* warm white page background */
+  --paper-deep: #ebe3d6;  /* quiet blocks, placeholders */
+  --ink: #1b1713;         /* black: text, outlines, hard shadows */
+  --ink-soft: #57493f;    /* secondary text (AA on --paper) */
+  --moss: #5a6b35;        /* main color */
+  --moss-deep: #3e4a22;
+  --brown: #6b4429;       /* main color */
+  --brown-soft: #a47c5b;
+  --orange: #d0611c;      /* accent: darker orange of the logo */
+  --orange-logo: #f7941d; /* the logo circle itself */
+  --pink: #f2a7b8;        /* detail only */
+  --raspberry: #c2123f;   /* detail only */
 
-  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-display: 'Archivo Black', 'Arial Black', system-ui, sans-serif;
   --font-text: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+
+  /* Neo-brutalism: thick black outline + solid offset shadow. */
+  --stroke: 3px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-lg: 10px 10px 0 var(--ink);
 
   --space: clamp(1.25rem, 4vw, 2.5rem);
   --section: clamp(5rem, 14vw, 10rem);
   --radius: 1.25rem;
-  --max: 72rem;
+  --max: 76rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -34,7 +44,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--sand);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-text);
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
@@ -55,10 +65,9 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-weight: 400;
-  line-height: 1.02;
+  line-height: 0.95;
   letter-spacing: -0.02em;
   margin: 0;
-  font-variation-settings: 'SOFT' 100, 'WONK' 1;
 }
 
 p {
@@ -70,13 +79,13 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--raspberry);
+  outline: 3px solid var(--orange);
   outline-offset: 4px;
   border-radius: 4px;
 }
 
 ::selection {
-  background: var(--blush);
+  background: var(--pink);
   color: var(--ink);
 }
 
@@ -102,29 +111,38 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.6em;
-  padding: 0.95em 1.6em;
+  padding: 0.9em 1.5em;
+  border: var(--stroke);
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--sand);
-  font-weight: 600;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 800;
   text-decoration: none;
-  transition: transform 0.4s var(--ease), background-color 0.3s;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
 .btn:hover {
-  background: var(--raspberry);
-  transform: translateY(-2px);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--ink);
 }
 
 .btn--ghost {
-  background: transparent;
-  color: var(--ink);
-  box-shadow: inset 0 0 0 1.5px currentColor;
+  background: var(--paper);
 }
 
-.btn--ghost:hover {
-  background: var(--ink);
-  color: var(--sand);
+/* Neo-brutalist card: outline + hard shadow. */
+.card {
+  border: var(--stroke);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  overflow: hidden;
 }
 
 .sr-only {
