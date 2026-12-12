@@ -1,0 +1,81 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import PiecePlaceholder from '../components/PiecePlaceholder.astro';
+import { site } from '../data/site';
+import { pieces } from '../data/pieces';
+import { pieceImage } from '../lib/media';
+// Skeleton page (issue #1). The full one-page layout comes in issue #2.
+---
+
+<Base>
+  <main class="wrap">
+    <header class="top">
+      <Logo size={88} />
+      <h1>{site.name}</h1>
+      <p class="hand tagline">{site.tagline}</p>
+      <a class="btn" href={site.dmUrl} target="_blank" rel="noopener">Encomende pela DM</a>
+    </header>
+
+    <ul class="grid">
+      {
+        pieces.map((piece) => {
+          const cover = piece.photos[0] && pieceImage(piece.photos[0]);
+          return (
+            <li>
+              <div class="media">
+                {cover ? (
+                  <Image src={cover} alt={piece.name} widths={[400, 800]} sizes="(min-width: 48rem) 25vw, 50vw" />
+                ) : (
+                  <PiecePlaceholder colors={piece.colors} label={piece.name} />
+                )}
+              </div>
+              <h2>{piece.name}</h2>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </main>
+</Base>
+
+<style>
+  .top {
+    display: grid;
+    justify-items: center;
+    gap: 1rem;
+    padding-block: var(--section) 3rem;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(2.75rem, 9vw, 6rem);
+  }
+  .tagline {
+    font-size: 1.75rem;
+    color: var(--raspberry);
+  }
+  .grid {
+    list-style: none;
+    margin: 0 0 var(--section);
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space);
+  }
+  .media {
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--sand-deep);
+  }
+  .media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  h2 {
+    font-size: 1.5rem;
+    margin-top: 0.75rem;
+  }
+</style>
