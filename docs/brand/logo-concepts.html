@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Logo Nós do Mar: 3 conceitos</title>
-<meta name="claude:search" content="Seis propostas de logo para um ateliê de bolsas de crochê, em estilo neobrutalista: selo, etiqueta, estrela, flor de crochê, bolsinha e versão horizontal, mais a estrela em cinco combinações de cor. Cada uma aparece grande, como avatar redondo e em fundo escuro. Visual creme com laranja, rosa, framboesa e verde-mar, contornos pretos grossos e sombras sólidas.">
+<meta name="claude:search" content="Doze propostas de logo para um ateliê de bolsas de crochê, em estilo neobrutalista: selo, etiqueta, estrela, flor de crochê, bolsinha e versão horizontal, novelo, agulha, monograma, sol no mar, etiqueta tecida e macramê, mais a estrela em várias combinações de cor. Cada uma aparece grande, como avatar redondo e em fundo escuro. Visual creme com laranja, rosa, framboesa e verde-mar, contornos pretos grossos e sombras sólidas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -39,15 +39,17 @@ h2{font:400 28px/1.05 'Archivo Black',sans-serif;margin:0}
 .dark svg{height:48px;width:auto;max-width:100%}
 .minis small{font-size:13px;color:var(--soft)}
 .sec{font:400 clamp(28px,4vw,40px)/1.05 'Archivo Black',sans-serif;margin:48px 0 20px}
-.vars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.vars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.lead{margin:-8px 0 20px;color:var(--soft)}
 .vars figure{margin:0;border:3px solid var(--line);border-radius:18px;box-shadow:6px 6px 0 var(--line);padding:14px 14px 10px;display:grid;gap:8px}
 .vars svg{width:100%;aspect-ratio:1;overflow:visible}
 .vars figcaption{font:700 22px/1 Caveat,cursive;text-align:center;color:#1d1714}
-@media(max-width:900px){.vars{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.vars{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vars figure{padding:10px 10px 8px;box-shadow:4px 4px 0 var(--line)}.vars figcaption{font-size:19px}}
 footer{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
 .pill{font:800 14px/1 Manrope;padding:12px 18px;border:3px solid var(--line);border-radius:99px;color:#1d1714}
 .note{margin-top:14px;font-size:13px;color:var(--soft)}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}header{grid-template-columns:minmax(0,1fr)}.stage{max-height:520px}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}header{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){main{padding:16px 16px 40px}.grid{grid-template-columns:minmax(0,1fr);gap:20px}article{box-shadow:5px 5px 0 var(--line)}.stage{padding:10%}.body{padding:16px}h2{font-size:24px}.body p{font-size:16px}.uses{font-size:14px}.sec{margin:36px 0 14px}.intro{box-shadow:4px 4px 0 var(--line)}footer .pill{font-size:13px;padding:10px 14px}}
 </style>
 </head>
 <body>
@@ -99,10 +101,10 @@ footer{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
     <!-- Concept 3: Estrela -->
     <g id="c3">
       <g id="burst-shape" transform="translate(8 8)"><polygon fill="#1d1714" points="100,2 116,30 147,18 149,51 182,53 170,84 198,100 170,116 182,147 149,149 147,182 116,170 100,198 84,170 53,182 51,149 18,147 30,116 2,100 30,84 18,53 51,51 53,18 84,30"/></g>
-      <polygon fill="var(--star,#c2123f)" stroke="#1d1714" stroke-width="5" stroke-linejoin="round" points="100,2 116,30 147,18 149,51 182,53 170,84 198,100 170,116 182,147 149,149 147,182 116,170 100,198 84,170 53,182 51,149 18,147 30,116 2,100 30,84 18,53 51,51 53,18 84,30"/>
-      <circle cx="100" cy="100" r="62" fill="var(--disc,#f7941d)" stroke="#1d1714" stroke-width="5"/>
+      <polygon style="fill:var(--star,#c2123f)" stroke="#1d1714" stroke-width="5" stroke-linejoin="round" points="100,2 116,30 147,18 149,51 182,53 170,84 198,100 170,116 182,147 149,149 147,182 116,170 100,198 84,170 53,182 51,149 18,147 30,116 2,100 30,84 18,53 51,51 53,18 84,30"/>
+      <circle cx="100" cy="100" r="62" style="fill:var(--disc,#f7941d)" stroke="#1d1714" stroke-width="5"/>
       <g transform="translate(100 98) scale(.6) translate(-100 -100)"><use href="#sig" fill="none" stroke="#1d1714" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <path d="M62 140 q9 -7 19 0 t19 0 t19 0 t19 0" fill="none" stroke="var(--wave,#f6efe6)" stroke-width="5" stroke-linecap="round"/>
+      <path d="M62 140 q9 -7 19 0 t19 0 t19 0 t19 0" fill="none" style="stroke:var(--wave,#f6efe6)" stroke-width="5" stroke-linecap="round"/>
     </g>
     <!-- Concept 4: Flor (crochet flower) -->
     <g id="c4">
@@ -134,6 +136,69 @@ footer{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
       <text x="138" y="62" font-family="Caveat,cursive" font-weight="700" font-size="28" fill="#c2123f">ateliê</text>
       <text x="136" y="104" font-family="'Archivo Black',sans-serif" font-size="40" letter-spacing="-1" fill="#1d1714">nós do mar</text>
       <path d="M140 118 q10 -7 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#3e8a86" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <!-- 7 Novelo -->
+    <g id="c7">
+      <circle cx="108" cy="108" r="80" fill="#1b1713"/>
+      <circle cx="100" cy="100" r="80" fill="#6b4429" stroke="#1b1713" stroke-width="5"/>
+      <g fill="none" stroke="#a47c5b" stroke-width="4" stroke-linecap="round" clip-path="url(#ball)"><path d="M40 60 Q100 20 160 60"/><path d="M48 72 Q100 48 152 72"/><path d="M56 84 Q100 76 144 84"/><path d="M64 96 Q100 104 136 96"/><path d="M72 108 Q100 132 128 108"/><path d="M80 120 Q100 160 120 120"/><path d="M88 132 Q100 188 112 132"/><path d="M40 130 Q100 70 170 90"/><path d="M30 100 Q90 160 160 150"/></g>
+      <path d="M178 22 L118 82" stroke="#1b1713" stroke-width="13" stroke-linecap="round"/>
+      <path d="M178 22 L118 82" stroke="#5a6b35" stroke-width="7" stroke-linecap="round"/>
+      <path d="M100 180 C110 196 140 196 160 186 C180 176 186 190 196 196" fill="none" stroke="#6b4429" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="100" cy="102" r="44" fill="#f7f3ec" stroke="#1b1713" stroke-width="5"/>
+      <g transform="translate(100 102) scale(0.4) translate(-100 -100)"><use href="#sig" fill="none" stroke="#1b1713" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </g>
+    <clipPath id="ball"><circle cx="100" cy="100" r="78"/></clipPath>
+    <!-- 8 Agulha -->
+    <g id="c8">
+      <rect x="12" y="12" width="196" height="196" rx="40" fill="#1b1713"/>
+      <rect x="4" y="4" width="196" height="196" rx="40" fill="#5a6b35" stroke="#1b1713" stroke-width="5"/>
+      <path d="M40 172 L150 40" stroke="#1b1713" stroke-width="14" stroke-linecap="round"/>
+      <path d="M40 172 L150 40" stroke="#d0611c" stroke-width="8" stroke-linecap="round"/>
+      <path d="M150 40 q8 -10 0 -14" fill="none" stroke="#1b1713" stroke-width="5" stroke-linecap="round"/>
+      <g transform="translate(112 108) scale(0.62) translate(-100 -100)"><use href="#sig" fill="none" stroke="#f7f3ec" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </g>
+    <!-- 9 Monograma N com no -->
+    <g id="c9">
+      <rect x="14" y="14" width="186" height="186" rx="28" fill="#1b1713"/>
+      <rect x="6" y="6" width="186" height="186" rx="28" fill="#f7f3ec" stroke="#1b1713" stroke-width="5"/>
+      <text x="99" y="160" text-anchor="middle" font-family="'Archivo Black',sans-serif" font-size="160" fill="#6b4429" stroke="#1b1713" stroke-width="4" paint-order="stroke">N</text>
+      <path d="M58 88 C80 70 120 70 140 92 C152 106 132 120 118 108 C104 96 124 76 140 70 C156 64 170 70 176 78" fill="none" stroke="#5a6b35" stroke-width="9" stroke-linecap="round"/>
+      <text x="99" y="186" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="22" fill="#1b1713">nós do mar</text>
+    </g>
+    <!-- 10 Sol no mar -->
+    <g id="c10">
+      <circle cx="108" cy="108" r="94" fill="#1b1713"/>
+      <clipPath id="sea"><circle cx="100" cy="100" r="92"/></clipPath>
+      <circle cx="100" cy="100" r="94" fill="#f7f3ec"/>
+      <g clip-path="url(#sea)">
+        <circle cx="100" cy="104" r="56" fill="#d0611c" stroke="#1b1713" stroke-width="5"/>
+        <path d="M0 122 q12.5 -12 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V200 H0z" fill="#5a6b35" stroke="#1b1713" stroke-width="5"/>
+        <path d="M0 152 q12.5 -12 25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 t25 0 V200 H0z" fill="#6b4429" stroke="#1b1713" stroke-width="5"/>
+      </g>
+      <circle cx="100" cy="100" r="94" fill="none" stroke="#1b1713" stroke-width="5"/>
+      <g transform="translate(100 82) scale(0.42) translate(-100 -100)"><use href="#sig" fill="none" stroke="#1b1713" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+    </g>
+    <!-- 11 Etiqueta de tecido 360x150 -->
+    <g id="c11">
+      <path d="M20 34 H350 L336 84 L350 134 H20 L34 84 Z" fill="#1b1713" transform="translate(8 8)"/>
+      <path d="M20 34 H350 L336 84 L350 134 H20 L34 84 Z" fill="#6b4429" stroke="#1b1713" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M46 46 H324 M46 122 H324" stroke="#a47c5b" stroke-width="3" stroke-dasharray="8 7" stroke-linecap="round"/>
+      <text x="185" y="98" text-anchor="middle" font-family="'Archivo Black',sans-serif" font-size="32" letter-spacing="1" fill="#f7f3ec">NÓS DO MAR</text>
+      <circle cx="62" cy="84" r="7" fill="#d0611c" stroke="#1b1713" stroke-width="3"/>
+      <circle cx="308" cy="84" r="7" fill="#d0611c" stroke="#1b1713" stroke-width="3"/>
+    </g>
+    <!-- 12 Macrame -->
+    <g id="c12">
+      <g fill="none" stroke="#1b1713" stroke-width="9" stroke-linecap="round" transform="translate(6 6)"><path d="M46 150 C43 168 49 182 46 200"/><path d="M55 150 C52 168 58 182 55 200"/><path d="M64 150 C61 168 67 182 64 200"/><path d="M73 150 C70 168 76 182 73 200"/><path d="M82 150 C79 168 85 182 82 200"/><path d="M91 150 C88 168 94 182 91 200"/><path d="M100 150 C97 168 103 182 100 200"/><path d="M109 150 C106 168 112 182 109 200"/><path d="M118 150 C115 168 121 182 118 200"/><path d="M127 150 C124 168 130 182 127 200"/><path d="M136 150 C133 168 139 182 136 200"/><path d="M145 150 C142 168 148 182 145 200"/><path d="M154 150 C151 168 157 182 154 200"/></g>
+      <g fill="none" stroke="#a47c5b" stroke-width="5" stroke-linecap="round"><path d="M46 150 C43 168 49 182 46 200"/><path d="M55 150 C52 168 58 182 55 200"/><path d="M64 150 C61 168 67 182 64 200"/><path d="M73 150 C70 168 76 182 73 200"/><path d="M82 150 C79 168 85 182 82 200"/><path d="M91 150 C88 168 94 182 91 200"/><path d="M100 150 C97 168 103 182 100 200"/><path d="M109 150 C106 168 112 182 109 200"/><path d="M118 150 C115 168 121 182 118 200"/><path d="M127 150 C124 168 130 182 127 200"/><path d="M136 150 C133 168 139 182 136 200"/><path d="M145 150 C142 168 148 182 145 200"/><path d="M154 150 C151 168 157 182 154 200"/></g>
+      <path d="M30 26 H170" stroke="#1b1713" stroke-width="14" stroke-linecap="round"/>
+      <path d="M30 26 H170" stroke="#6b4429" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="106" cy="96" r="56" fill="#1b1713"/>
+      <circle cx="100" cy="90" r="56" fill="#5a6b35" stroke="#1b1713" stroke-width="5"/>
+      <path d="M62 26 L74 44 M138 26 L126 44" stroke="#1b1713" stroke-width="4"/>
+      <g fill="#d0611c" stroke="#1b1713" stroke-width="3"><circle cx="52" cy="146" r="6"/><circle cx="68" cy="146" r="6"/><circle cx="84" cy="146" r="6"/><circle cx="100" cy="146" r="6"/><circle cx="116" cy="146" r="6"/><circle cx="132" cy="146" r="6"/><circle cx="148" cy="146" r="6"/></g>
+      <g transform="translate(100 88) scale(0.5) translate(-100 -100)"><use href="#sig" fill="none" stroke="#f7f3ec" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
     </g>
   </defs>
 </svg>
@@ -222,23 +287,112 @@ footer{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px}
   </article>
 </div>
 
+<h3 class="sec">Nas cores da Sarah</h3>
+<p class="lead">Verde musgo e marrom na frente, laranja escuro de destaque, preto e branco de base.</p>
+<div class="grid">
+  <article>
+    <div class="stage" style="background:#f7f3ec"><svg viewBox="0 0 210 210" role="img" aria-label="Conceito 7, Novelo"><use href="#c7"/></svg></div>
+    <div class="body">
+      <span class="tag" style="background:#6b4429;color:#fff">7 · Novelo</span>
+      <h2>O novelo</h2>
+      <p>Um novelo marrom com a agulha verde atravessada e a assinatura num rótulo no meio. O fio sobra e escorre pra fora.</p>
+      <p class="uses">Bom pra: avatar, adesivo, carimbo na embalagem.</p>
+      <div class="minis">
+        <div class="av" style="background:#f7f3ec"><svg viewBox="-6 -6 222 222"><use href="#c7"/></svg></div>
+        <div class="dark"><svg viewBox="0 0 210 210"><use href="#c7"/></svg></div>
+      </div>
+    </div>
+  </article>
+  <article>
+    <div class="stage" style="background:#ebe3d6"><svg viewBox="0 0 212 212" role="img" aria-label="Conceito 8, Agulha"><use href="#c8"/></svg></div>
+    <div class="body">
+      <span class="tag" style="background:#5a6b35;color:#fff">8 · Agulha</span>
+      <h2>A agulha</h2>
+      <p>Fundo verde musgo, uma agulha laranja na diagonal e a assinatura em branco por cima. Simples, forte, cara de app.</p>
+      <p class="uses">Bom pra: ícone do site, favicon, destaque do Instagram.</p>
+      <div class="minis">
+        <div class="av" style="background:#5a6b35"><svg viewBox="0 0 212 212"><use href="#c8"/></svg></div>
+        <div class="dark"><svg viewBox="0 0 212 212"><use href="#c8"/></svg></div>
+      </div>
+    </div>
+  </article>
+  <article>
+    <div class="stage" style="background:#a47c5b"><svg viewBox="0 0 206 206" role="img" aria-label="Conceito 9, Monograma"><use href="#c9"/></svg></div>
+    <div class="body">
+      <span class="tag" style="background:#f7f3ec;color:#1b1713">9 · Monograma</span>
+      <h2>O N amarrado</h2>
+      <p>Um N marrom enorme com um fio musgo dando um nó em volta. O “nós” vira literal.</p>
+      <p class="uses">Bom pra: etiqueta costurada, pingente, marca d’água nas fotos.</p>
+      <div class="minis">
+        <div class="av" style="background:#a47c5b"><svg viewBox="0 0 206 206"><use href="#c9"/></svg></div>
+        <div class="dark"><svg viewBox="0 0 206 206"><use href="#c9"/></svg></div>
+      </div>
+    </div>
+  </article>
+  <article>
+    <div class="stage" style="background:#f7f3ec"><svg viewBox="0 0 210 210" role="img" aria-label="Conceito 10, Sol no mar"><use href="#c10"/></svg></div>
+    <div class="body">
+      <span class="tag" style="background:#d0611c;color:#fff">10 · Sol no mar</span>
+      <h2>O pôr do sol</h2>
+      <p>O círculo laranja vira um sol se pondo em ondas verde e marrom: o “do Mar” do nome, nas cores dela.</p>
+      <p class="uses">Bom pra: avatar, capa de destaque, cartão de agradecimento.</p>
+      <div class="minis">
+        <div class="av" style="background:#f7f3ec"><svg viewBox="-6 -6 222 222"><use href="#c10"/></svg></div>
+        <div class="dark"><svg viewBox="0 0 210 210"><use href="#c10"/></svg></div>
+      </div>
+    </div>
+  </article>
+  <article>
+    <div class="stage" style="background:#5a6b35"><svg viewBox="0 0 370 160" role="img" aria-label="Conceito 11, Etiqueta tecida"><use href="#c11"/></svg></div>
+    <div class="body">
+      <span class="tag" style="background:#6b4429;color:#fff">11 · Etiqueta tecida</span>
+      <h2>A etiqueta de roupa</h2>
+      <p>Uma etiqueta marrom com costura tracejada e “NÓS DO MAR”, igual às que vão costuradas por dentro da bolsa.</p>
+      <p class="uses">Bom pra: topo do site, etiqueta de verdade nas peças, rodapé.</p>
+      <div class="minis">
+        <div class="av" style="background:#5a6b35"><svg viewBox="52 0 266 160"><use href="#c11"/></svg></div>
+        <div class="dark"><svg viewBox="0 0 370 160"><use href="#c11"/></svg></div>
+      </div>
+    </div>
+  </article>
+  <article>
+    <div class="stage" style="background:#f7f3ec"><svg viewBox="0 0 210 210" role="img" aria-label="Conceito 12, Macramê"><use href="#c12"/></svg></div>
+    <div class="body">
+      <span class="tag" style="background:#5a6b35;color:#fff">12 · Macramê</span>
+      <h2>A origem</h2>
+      <p>Um disco musgo pendurado num bastão, com contas laranja e franja de macramê. Conta de onde ela veio.</p>
+      <p class="uses">Bom pra: seção “sobre”, avatar, cartão de visita.</p>
+      <div class="minis">
+        <div class="av" style="background:#f7f3ec"><svg viewBox="-6 -6 222 222"><use href="#c12"/></svg></div>
+        <div class="dark"><svg viewBox="0 0 210 210"><use href="#c12"/></svg></div>
+      </div>
+    </div>
+  </article>
+</div>
+
 <h3 class="sec">A favorita em outras cores</h3>
 <div class="vars">
   <figure style="background:#3e8a86"><svg viewBox="0 0 208 208" aria-label="Estrela framboesa"><use href="#c3"/></svg><figcaption>framboesa no mar</figcaption></figure>
   <figure style="background:#f6efe6"><svg viewBox="0 0 208 208" aria-label="Estrela rosa" style="--star:#f2a7b8;--wave:#c2123f"><use href="#c3"/></svg><figcaption>rosa no creme</figcaption></figure>
   <figure style="background:#f7941d"><svg viewBox="0 0 208 208" aria-label="Estrela verde-mar" style="--star:#3e8a86;--disc:#f8d3d9;--wave:#c2123f"><use href="#c3"/></svg><figcaption>mar no laranja</figcaption></figure>
-  <figure style="background:#c2123f"><svg viewBox="0 0 208 208" aria-label="Estrela laranja" style="--star:#f7941d;--disc:#f6efe6;--wave:#3e8a86"><use href="#c3"/></svg><figcaption>laranja no framboesa</figcaption></figure>
+  <figure style="background:#c2123f"><svg viewBox="0 0 208 208" aria-label="Estrela laranja" style="--star:#f7941d;--disc:#f6efe6;--wave:#3e8a86"><use href="#c3"/></svg><figcaption style="color:#f6efe6">laranja no framboesa</figcaption></figure>
+  <figure style="background:#6b4429"><svg viewBox="0 0 208 208" aria-label="Estrela musgo" style="--star:#5a6b35;--disc:#d0611c;--wave:#f7f3ec"><use href="#c3"/></svg><figcaption style="color:#f7f3ec">musgo no marrom</figcaption></figure>
+  <figure style="background:#5a6b35"><svg viewBox="0 0 208 208" aria-label="Estrela marrom" style="--star:#6b4429;--disc:#d0611c;--wave:#f7f3ec"><use href="#c3"/></svg><figcaption style="color:#f7f3ec">marrom no musgo</figcaption></figure>
+  <figure style="background:#f7f3ec"><svg viewBox="0 0 208 208" aria-label="Estrela laranja escuro" style="--star:#d0611c;--disc:#f7f3ec;--wave:#5a6b35"><use href="#c3"/></svg><figcaption>laranja no branco</figcaption></figure>
   <figure style="background:#1d1714"><svg viewBox="0 0 208 208" aria-label="Estrela no escuro" style="--star:#f2a7b8"><use href="#c3"/></svg><figcaption style="color:#f6efe6">rosa no escuro</figcaption></figure>
 </div>
 
 <footer>
+  <span class="pill" style="background:#5a6b35;color:#fff">verde musgo</span>
+  <span class="pill" style="background:#6b4429;color:#fff">marrom</span>
+  <span class="pill" style="background:#d0611c;color:#fff">laranja escuro</span>
   <span class="pill" style="background:#f7941d">laranja do logo</span>
   <span class="pill" style="background:#c2123f;color:#fff">framboesa do fio</span>
   <span class="pill" style="background:#f2a7b8">rosa das alças</span>
   <span class="pill" style="background:#3e8a86;color:#fff">verde-mar</span>
   <span class="pill" style="background:#f6efe6">creme de fundo</span>
 </footer>
-<p class="note">Rascunhos de conceito: a assinatura foi redesenhada a partir do logo atual e a versão escolhida ganha o traço final dela.</p>
+<p class="note">Feito para ler no celular. Rascunhos de conceito: a assinatura foi redesenhada a partir do logo atual e a versão escolhida ganha o traço final dela.</p>
 </main>
 </body>
 </html>
