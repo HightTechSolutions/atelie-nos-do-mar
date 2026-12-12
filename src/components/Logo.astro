@@ -1,0 +1,32 @@
+---
+// Placeholder of her logo (orange circle + "Nós" handwritten in black).
+// Swap for her original file in issue #5.
+interface Props {
+  size?: number;
+  class?: string;
+  /** Hide from screen readers when the name is already next to it. */
+  decorative?: boolean;
+}
+const { size = 96, class: className, decorative = false } = Astro.props;
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 120 120"
+  role={decorative ? undefined : 'img'}
+  aria-label={decorative ? undefined : 'Logo do Ateliê Nós do Mar'}
+  aria-hidden={decorative ? 'true' : undefined}
+>
+  <circle cx="60" cy="60" r="58" fill="var(--orange-logo)"></circle>
+  <text
+    x="60"
+    y="74"
+    text-anchor="middle"
+    font-family="Caveat, cursive"
+    font-size="52"
+    fill="var(--ink)"
+    transform="rotate(-6 60 60)">Nós</text
+  >
+</svg>

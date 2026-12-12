@@ -1,0 +1,169 @@
+:root {
+  /* Palette: Sarah's favorite colors lead (moss green + brown), the darker
+     orange of her logo is the accent, black and white are the base. Pink and
+     raspberry (from her first posts) are small details only. See docs/requirements.md. */
+  --paper: #f7f3ec;       /* warm white page background */
+  --paper-deep: #ebe3d6;  /* quiet blocks, placeholders */
+  --ink: #1b1713;         /* black: text, outlines, hard shadows */
+  --ink-soft: #57493f;    /* secondary text (AA on --paper) */
+  --moss: #5a6b35;        /* main color */
+  --moss-deep: #3e4a22;
+  --brown: #6b4429;       /* main color */
+  --brown-soft: #a47c5b;
+  --orange: #d0611c;      /* accent: darker orange of the logo */
+  --orange-logo: #f7941d; /* the logo circle itself */
+  --pink: #f2a7b8;        /* detail only */
+  --raspberry: #c2123f;   /* detail only */
+
+  --font-display: 'Archivo Black', 'Arial Black', system-ui, sans-serif;
+  --font-text: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+
+  /* Neo-brutalism: thick black outline + solid offset shadow. */
+  --stroke: 3px solid var(--ink);
+  --shadow: 6px 6px 0 var(--ink);
+  --shadow-lg: 10px 10px 0 var(--ink);
+
+  --space: clamp(1.25rem, 4vw, 2.5rem);
+  --section: clamp(5rem, 14vw, 10rem);
+  --radius: 1.25rem;
+  --max: 76rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+.wrap {
+  width: min(100% - 2 * var(--space), var(--max));
+  margin-inline: auto;
+}
+
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.eyebrow {
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.9em 1.5em;
+  border: var(--stroke);
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--ink);
+}
+
+.btn--ghost {
+  background: var(--paper);
+}
+
+/* Neo-brutalist card: outline + hard shadow. */
+.card {
+  border: var(--stroke);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

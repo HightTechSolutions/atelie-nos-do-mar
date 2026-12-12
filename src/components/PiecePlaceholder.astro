@@ -1,0 +1,34 @@
+---
+// Illustrated stand-in for a piece without a photo: a crochet-like texture
+// in the piece's colors. Disappears as soon as a photo is added to the data.
+interface Props {
+  /** First color fills the bag, the second draws the stitches. */
+  colors: readonly string[];
+  label: string;
+  /** Unique per page: the piece slug. */
+  id: string;
+}
+const { colors, label, id: slug } = Astro.props;
+const [a = 'var(--pink)', b = a] = colors;
+const id = `p-${slug}`;
+---
+
+<svg class="placeholder" viewBox="0 0 300 400" role="img" aria-label={`Ilustração provisória: ${label}`}>
+  <defs>
+    <pattern id={id} width="24" height="20" patternUnits="userSpaceOnUse">
+      <rect width="24" height="20" fill={a}></rect>
+      <path d="M0 14 q6 -12 12 0 q6 -12 12 0" fill="none" stroke={b} stroke-width="3" stroke-linecap="round" opacity=".7"></path>
+    </pattern>
+  </defs>
+  <rect width="300" height="400" fill="var(--paper-deep)"></rect>
+  <path d="M105 120 q45 -95 90 0" fill="none" stroke={a} stroke-width="14" stroke-linecap="round"></path>
+  <path d="M70 130 h160 q14 0 14 16 l-12 190 q-2 22 -24 22 h-116 q-22 0 -24 -22 l-12 -190 q0 -16 14 -16z" fill={`url(#${id})`}></path>
+</svg>
+
+<style>
+  .placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

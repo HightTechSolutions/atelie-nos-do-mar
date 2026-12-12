@@ -7,3 +7,8 @@ bin/
 obj/
 dist/
 .DS_Store
+.astro/
+.playwright-mcp/
+
+# Raw photos/videos from Rafa (large, personal): curated copies go to src/assets/pieces/
+materiais/

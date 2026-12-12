@@ -1,26 +1,55 @@
-# <Project name>
+# Ateliê Nós do Mar
 
-Team rules come from the `hightech` plugin (harness repo). This file holds only what is specific to this project: keep it short, it is read in every session.
+Team rules come from the `hightech` plugin (harness repo). This file holds only what is specific to this project: keep it short, it is read in every session. Talk to Rafa in Portuguese; site copy is in Portuguese (Brazilian audience).
 
 ## What this is
-<one paragraph: what it does and for whom>
+A gift from Rafa to his girlfriend, Sarah Fernandes, who runs the crochet atelier **Ateliê Nós do Mar** (https://www.instagram.com/atelienosdomar/). Two deliverables:
+1. A **showcase website**: simple, modern, chic, "designer" level, in the style of her Instagram, to promote her work. Rafa will host it on the web. She will keep updating it with Rafa through Claude (new photos, videos, pieces), so adding content must be trivial.
+2. A **visual recording manual** for her new filming kit (tripod, light, iPhone). The first version was rejected; see `docs/specs/001-manual-gravacao/spec.md`.
+
+It is a project in the HighTech workspace, not a harness plugin.
+
+## Status (12/12/2026)
+- Repo: https://github.com/HightTechSolutions/atelie-nos-do-mar (private, created from the template). Issues #1 to #8 on the org board (P0: #1 skeleton, #2 page, #3 manual v2).
+- #1 (Astro skeleton) done on branch `1-esqueleto-astro`: config, base layout, brand tokens, fonts, `src/data/pieces.ts` with placeholder pieces.
+- Neo-brutalist direction, Sarah's palette and story recorded (12/12). Logo concepts in `docs/brand/`; favorite = 3 (Estrela), color still open.
+- Raw photos/videos in `materiais/` (git-ignored, videos muted). Next: #2 (one-page site + animations), #3 (manual v2), #5 (curate photos).
 
 ## Stack
-<languages, frameworks, database, hosting>
+- Astro (static output, zero JS by default, `astro:assets` image optimization, content via a data file)
+- React via `@astrojs/react` only where interactivity is needed (`client:visible` islands); `@gsap/react` `useGSAP` inside them
+- GSAP (ScrollTrigger, SplitText, DrawSVG: all GSAP plugins are free and ship in the `gsap` npm package)
+- Lenis smooth scroll driven by the GSAP ticker (`autoRaf: false`, `lenis.on('scroll', ScrollTrigger.update)`, `gsap.ticker.lagSmoothing(0)`, import `lenis/dist/lenis.css`)
+- Fonts self-hosted via Fontsource: `@fontsource/archivo-black` (display), `@fontsource-variable/manrope` (text), `@fontsource/caveat` (handwritten accents)
+- Look: handmade neo-brutalism in Sarah's colors (moss + brown lead, dark orange accent). See `docs/decisions/0001-neo-brutalism.md`
 
 ## How to run
 ```
-<install / run / test commands>
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # static output in dist/
+npm run preview  # serves dist/
 ```
+Must work on Windows, macOS and Linux (team rule).
 
 ## Project-specific rules
-- <conventions, folders, anything Claude keeps getting wrong here>
+- Respect `prefers-reduced-motion`: every animation needs a no-motion fallback.
+- Pieces/photos come from one data file so new items need no layout changes.
+- Never download her Instagram media without asking Rafa; prefer originals she sends.
+- Raw media stays in `materiais/` (git-ignored, personal and heavy); only curated, resized copies go to `src/assets/pieces/`.
+- Copy is warm and short, never condescending (Rafa's feedback on the first manual).
+
+## Code map
+- Copy and links (DM, Instagram): `src/data/site.ts`
+- Pieces: `src/data/pieces.ts` + photos in `src/assets/pieces/` (referenced by file name; no photo = illustrated placeholder)
+- Brand tokens (colors, fonts, spacing): `src/styles/global.css`
+- Layout/head/meta: `src/layouts/Base.astro` (`noindex` prop for hidden pages)
 
 ## Where things are
 Root holds only `README.md` and this file; documentation lives in `docs/`.
-- Requirements (FR/NFR/business rules): `docs/requirements.md`
-- Architecture and main decisions: `docs/architecture.md`, `docs/decisions/`
-- Specs for features with business rules: `docs/specs/<NNN-slug>/spec.md`
-- Traps and learnings: `docs/knowledge/INDEX.md` (skill `learn`)
+- Requirements, brand, Sarah's story and colors: `docs/requirements.md`
+- Logo concepts: `docs/brand/logo-concepts.html`
+- Architecture and decisions: `docs/architecture.md`, `docs/decisions/`
+- Recording manual (brief + feedback + kit bought): `docs/specs/001-manual-gravacao/spec.md`
 - Deploy: `docs/deploy.md`
-- What is left to do: issues on the org board
+- Traps and learnings: `docs/knowledge/INDEX.md`
