@@ -30,6 +30,11 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
 
+  // The pieces lightbox (PieceLightbox.tsx) pauses the smooth scroll while open.
+  const onLightbox = (e: Event) =>
+    (e as CustomEvent<{ open: boolean }>).detail.open ? lenis.stop() : lenis.start();
+  window.addEventListener('lightbox:toggle', onLightbox);
+
   const ease = 'power3.out';
   // GSAP folds the CSS `rotate`/`translate` into `transform` and sets them to
   // `none` inline, which kills hover tilts and media-query offsets. Clear them
@@ -83,6 +88,7 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
   // matchMedia reverts the tweens on its own; Lenis and the splits need help.
   return () => {
     gsap.ticker.remove(tick);
+    window.removeEventListener('lightbox:toggle', onLightbox);
     lenis.destroy();
     splits.forEach((s) => s.revert());
   };

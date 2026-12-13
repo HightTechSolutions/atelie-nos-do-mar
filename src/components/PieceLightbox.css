@@ -1,0 +1,248 @@
+/* Lightbox of the pieces gallery: same neo-brutalist language as the page
+   (thick outline, hard offset shadow, paper + moss), on a dark backdrop so the
+   photos carry the colour. */
+
+/* A real box, not `display: contents`: client:visible watches it with an
+   IntersectionObserver, and a box-less element never "becomes visible". */
+.lb-root {
+  display: block;
+}
+
+html.lightbox-open {
+  overflow: hidden;
+}
+
+.lb {
+  /* The dialog is the full screen; the panel inside is the card. */
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.lb[open] {
+  display: grid;
+  place-items: center;
+}
+.lb::backdrop {
+  background: color-mix(in srgb, var(--ink) 88%, var(--moss));
+}
+
+.lb__panel {
+  position: relative;
+  display: grid;
+  width: min(100%, 68rem);
+  background: var(--paper);
+  border: var(--stroke);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+
+.lb__close {
+  position: absolute;
+  top: -0.9rem;
+  right: -0.6rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  aspect-ratio: 1;
+  border: var(--stroke);
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--ink);
+  font-size: 1.2rem;
+  font-weight: 800;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+
+/* ---------- stage: the photo or the video ---------- */
+.lb__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: min(56svh, 46rem);
+  overflow: hidden;
+  background: var(--paper-deep);
+  border-bottom: var(--stroke);
+  border-radius: calc(var(--radius) - 3px) calc(var(--radius) - 3px) 0 0;
+  /* Horizontal swipes come to us; vertical ones still scroll. */
+  touch-action: pan-y;
+  user-select: none;
+}
+.lb__media {
+  position: absolute;
+  inset: 0;
+}
+.lb__media picture {
+  display: contents;
+}
+.lb__media img,
+.lb__media video {
+  /* Pinned to the stage so a tall photo is contained, never cropped. */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+.lb__media video {
+  background: var(--ink);
+}
+
+.lb__nav {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  aspect-ratio: 1;
+  border: var(--stroke);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.3rem;
+  font-weight: 800;
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+  transition: translate 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.lb__nav--prev {
+  left: 0.75rem;
+}
+.lb__nav--next {
+  right: 0.75rem;
+}
+
+.lb__nav:hover,
+.lb__close:hover {
+  background: var(--orange-logo);
+}
+.lb__nav:active {
+  translate: 2px calc(-50% + 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.lb button:focus-visible {
+  outline: 3px solid var(--moss);
+  outline-offset: 3px;
+}
+
+/* ---------- info ---------- */
+.lb__info {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  padding: 1rem 1.2rem 1.2rem;
+}
+/* On the phone the thumbnails come first, right under the photo, so they stay on screen. */
+.lb__thumbs {
+  order: -1;
+}
+.lb__count {
+  font-family: var(--font-hand);
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--brown);
+}
+.lb h2 {
+  font-size: clamp(1.8rem, 6vw, 2.8rem);
+  text-transform: uppercase;
+}
+.lb__text {
+  color: var(--ink-soft);
+  max-width: 30rem;
+}
+.lb__pill {
+  justify-self: start;
+  padding: 0.2em 0.9em;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper-deep);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.lb__thumbs {
+  list-style: none;
+  margin: 0 0 0.3rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+.lb__thumbs button {
+  position: relative;
+  display: block;
+  width: 3.5rem;
+  aspect-ratio: 3 / 4;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-radius: 0.5rem;
+  background: var(--paper-deep);
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s var(--ease), translate 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.lb__thumbs button:hover {
+  opacity: 1;
+}
+.lb__thumbs button[aria-current='true'] {
+  opacity: 1;
+  translate: -2px -2px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.lb__thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.lb__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--paper);
+  font-size: 1rem;
+  text-shadow: 0 0 4px var(--ink);
+}
+
+@media (min-width: 56rem) {
+  .lb__panel {
+    grid-template-columns: 1.6fr 1fr;
+  }
+  .lb__thumbs {
+    margin-top: 0.4rem;
+  }
+  .lb__stage {
+    height: min(84svh, 46rem);
+    border-bottom: 0;
+    border-right: var(--stroke);
+    border-radius: calc(var(--radius) - 3px) 0 0 calc(var(--radius) - 3px);
+  }
+  .lb__thumbs {
+    order: 0;
+  }
+  .lb__info {
+    padding: 2.5rem 2rem;
+    align-content: center;
+    gap: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lb__nav,
+  .lb__thumbs button {
+    transition: none;
+  }
+}

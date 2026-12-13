@@ -45,6 +45,8 @@ Must work on Windows, macOS and Linux (team rule).
 - Copy and links (DM, Instagram): `src/data/site.ts`; home page sections (hero, process, about, order): `src/data/home.ts`
 - Home animations (Lenis, SplitText, DrawSVG thread, reveals via `data-*` hooks): `src/scripts/home.ts`; thread divider: `src/components/Thread.astro`
 - Pieces: `src/data/pieces.ts` + photos in `src/assets/pieces/` (referenced by file name; no photo = illustrated placeholder)
+- Gallery lightbox (#4): React island `src/components/PieceLightbox.tsx` wrapping the static grid; slides (AVIF/WebP srcsets, video) built at build time in `src/lib/gallery.ts`
+- Videos: `npm run video -- <raw.mp4> <slug>` makes `public/videos/<slug>.mp4` (720x1280 H.264, no audio) + poster in `src/assets/pieces/`; ffmpeg comes from the `ffmpeg-static` dev dependency
 - Brand tokens (colors, fonts, spacing): `src/styles/global.css`
 - Layout/head/meta: `src/layouts/Base.astro` (`noindex` prop for hidden pages)
 
