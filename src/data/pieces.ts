@@ -84,8 +84,6 @@ export const pieces: Piece[] = [
     name: 'Âncora',
     text: 'Preta, com argolas prateadas segurando a alça. Básica do jeito certo.',
     photos: ['preto-argola-2.jpg', 'preto-argola-4.jpg'],
-    video: 'preto-argola.mp4',
-    poster: 'preto-argola-poster.jpg',
     colors: ['#1b1713', '#9a9a9a'],
     material: 'fio de malha',
     size: { width: 28, height: 18, depth: 6, strap: '115 cm' }, // TODO medidas reais (fictício)
@@ -113,10 +111,10 @@ export const pieces: Piece[] = [
   },
   // New pieces from 13/12 (WhatsApp photos, before the studio background treatment).
   {
-    slug: 'mare',
-    name: 'Maré', // nome provisório
-    text: 'Verde e bege mesclados, como onda chegando na areia. Transversal, pra levar o essencial de mãos livres.',
-    photos: ['mare-1.jpg', 'mare-2.jpg', 'mare-3.jpg', 'mare-4.jpg'],
+    slug: 'mangue',
+    name: 'Mangue', // nome provisório (Maré fica para a azul que ela planeja)
+    text: 'Verde e bege mesclados, nas cores do mangue. Transversal, pra levar o essencial de mãos livres.',
+    photos: ['mangue-1.jpg', 'mangue-2.jpg', 'mangue-3.jpg', 'mangue-4.jpg'],
     colors: ['#5a6b35', '#d8cbb3'],
     material: 'fio de malha',
     size: { width: 16, height: 22, strap: '130 cm' }, // TODO medidas reais (fictício)
@@ -127,16 +125,19 @@ export const pieces: Piece[] = [
     name: 'Vela', // nome provisório
     text: 'Preta, com o recorte em V de uma vela ao vento e argolas prateadas na alça.',
     photos: ['vela-1.jpg', 'vela-2.jpg', 'vela-3.jpg'],
+    // The 'preto-argola' video always showed this V-cut bag, not Âncora (fixed 13/12).
+    video: 'preto-argola.mp4',
+    poster: 'preto-argola-poster.jpg',
     colors: ['#1b1713', '#9a9a9a'],
     material: 'fio de malha',
     size: { width: 28, height: 26, strap: '60 cm' }, // TODO medidas reais (fictício)
     fits: 'celular, carteira, garrafinha e um casaquinho', // TODO medidas reais (fictício)
   },
   {
-    slug: 'farol',
-    name: 'Farol', // nome provisório
-    text: 'Preta, com alça larga de crochê toda costurada de argolas prateadas. Brilha de longe.',
-    photos: ['farol-1.jpg', 'farol-2.jpg', 'farol-3.jpg', 'farol-4.jpg'],
+    slug: 'corrente',
+    name: 'Corrente', // nome provisório
+    text: 'Preta, com alça larga de crochê costurada de argolas prateadas, feito os elos de uma corrente.',
+    photos: ['corrente-1.jpg', 'corrente-2.jpg', 'corrente-3.jpg', 'corrente-4.jpg'],
     colors: ['#1b1713', '#c0c0c0'],
     material: 'fio de malha',
     size: { width: 27, height: 18, depth: 6, strap: '50 cm' }, // TODO medidas reais (fictício)

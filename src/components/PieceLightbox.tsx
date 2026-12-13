@@ -15,8 +15,17 @@ import './PieceLightbox.css';
 
 gsap.registerPlugin(useGSAP);
 
+interface SizeGuide {
+  title: string;
+  items: readonly { label: string; text: string }[];
+  cta: string;
+  dmUrl: string;
+}
+
 interface Props {
   pieces: LightboxPiece[];
+  /** "How to choose the size" tips, shown only when she opens "Como escolher o tamanho". */
+  sizeGuide?: SizeGuide;
   children?: ReactNode;
 }
 
@@ -33,7 +42,7 @@ function announce(open: boolean) {
   window.dispatchEvent(new CustomEvent('lightbox:toggle', { detail: { open } }));
 }
 
-export default function PieceLightbox({ pieces, children }: Props) {
+export default function PieceLightbox({ pieces, sizeGuide, children }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const direction = useRef(0);
@@ -222,6 +231,17 @@ export default function PieceLightbox({ pieces, children }: Props) {
                   {piece.size && (<><dt>Medidas</dt><dd>{piece.size}</dd></>)}
                   {piece.fits && (<><dt>Cabe</dt><dd>{piece.fits}</dd></>)}
                 </dl>
+              )}
+              {piece.size && sizeGuide && (
+                <details className="lb__guide">
+                  <summary>{sizeGuide.title}</summary>
+                  <ul>
+                    {sizeGuide.items.map((it) => (
+                      <li key={it.label}><b>{it.label}:</b> {it.text}</li>
+                    ))}
+                  </ul>
+                  <a href={sizeGuide.dmUrl} target="_blank" rel="noopener">{sizeGuide.cta}</a>
+                </details>
               )}
               <span className="lb__pill">{piece.material}</span>
               {count > 1 && (

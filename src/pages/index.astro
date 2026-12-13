@@ -91,7 +91,7 @@ function mediaCount(photos: number, video: boolean) {
       </header>
       <!-- The grid is static HTML; the island around it only adds the lightbox
            (a click on a [data-open-piece] button opens that piece). -->
-      <PieceLightbox client:visible pieces={gallery}>
+      <PieceLightbox client:visible pieces={gallery} sizeGuide={{ ...home.pieces.sizeGuide, dmUrl: site.dmUrl }}>
       <ul class="pieces">
         {
           pieces.map((piece, i) => {
@@ -118,7 +118,11 @@ function mediaCount(photos: number, video: boolean) {
                 <div class="piece__body">
                   <h3>{piece.name}</h3>
                   <p>{piece.text}</p>
-                  {piece.size && <p class="piece__size">{sizeLabel(piece.size)}</p>}
+                  {piece.size && (
+                    <button type="button" class="piece__size size-hint" popovertarget="guia-medidas" aria-label={`${sizeLabel(piece.size)}. Como escolher o tamanho`}>
+                      {sizeLabel(piece.size)} <span class="size-hint__i" aria-hidden="true">?</span>
+                    </button>
+                  )}
                   {piece.fits && <p class="piece__size">Cabe: {piece.fits}</p>}
                   <div class="piece__meta">
                     <span class="pill">{piece.material}</span>
@@ -133,13 +137,14 @@ function mediaCount(photos: number, video: boolean) {
         }
       </ul>
       </PieceLightbox>
-      <aside class="sizes card" aria-labelledby="sizes-h" data-reveal>
+      <div id="guia-medidas" popover class="sizes card" role="dialog" aria-labelledby="sizes-h">
+        <button type="button" class="sizes__close" popovertarget="guia-medidas" popovertargetaction="hide" aria-label="Fechar">×</button>
         <h3 id="sizes-h">{home.pieces.sizeGuide.title}</h3>
         <ul>
           {home.pieces.sizeGuide.items.map((it) => <li><b>{it.label}:</b> {it.text}</li>)}
         </ul>
         <p class="hand"><a href={site.dmUrl} target="_blank" rel="noopener">{home.pieces.sizeGuide.cta}</a></p>
-      </aside>
+      </div>
     </section>
 
     <div class="wrap"><Thread color="var(--moss)" /></div>
@@ -546,6 +551,35 @@ function mediaCount(photos: number, video: boolean) {
     color: var(--ink-soft);
     font-size: 0.95rem;
   }
+  .size-hint {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline dotted;
+    text-underline-offset: 0.2em;
+  }
+  .size-hint__i {
+    display: inline-grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .size-hint:focus-visible {
+    outline: 3px solid var(--orange, #d0611c);
+    outline-offset: 3px;
+  }
   .piece__body .piece__size {
     margin-top: -0.2rem;
     font-size: 0.85rem;
@@ -558,11 +592,33 @@ function mediaCount(photos: number, video: boolean) {
     color: var(--ink-soft);
   }
   .sizes {
-    margin-top: clamp(2.5rem, 6vw, 3.5rem);
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    height: fit-content;
+    width: min(92vw, 30rem);
     padding: clamp(1.2rem, 3vw, 1.8rem);
-    display: grid;
     gap: 0.8rem;
-    max-width: 46rem;
+    color: var(--ink);
+  }
+  .sizes:popover-open {
+    display: grid;
+  }
+  .sizes::backdrop {
+    background: rgb(20 16 12 / 0.45);
+  }
+  .sizes__close {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    background: none;
+    font-size: 1.6rem;
+    line-height: 1;
+    cursor: pointer;
+    color: inherit;
   }
   .sizes ul {
     margin: 0;
