@@ -1,12 +1,12 @@
 // Copy and photos of the one-page site (/). Edit here, not in the page.
 // Written in Sarah's voice (first person), warm and short.
-// Photos: curated copies already used by the manual (src/assets/manual/);
+// Photos: curated copies in src/assets/home/;
 // issue #5 swaps them for the final picks. Pieces live in pieces.ts.
-import praia from '../assets/manual/praia.jpg';
-import pontoClose from '../assets/manual/ponto-close.jpg';
-import emProducao from '../assets/manual/em-producao.jpg';
-import marromCharme from '../assets/manual/marrom-charme.jpg';
-import macrame from '../assets/manual/macrame.jpg';
+import praia from '../assets/home/praia.jpg';
+import pontoClose from '../assets/home/ponto-close.jpg';
+import emProducao from '../assets/home/em-producao.jpg';
+import marromCharme from '../assets/home/marrom-charme.jpg';
+import macrame from '../assets/home/macrame.jpg';
 
 export const home = {
   nav: [
