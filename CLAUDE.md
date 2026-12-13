@@ -14,7 +14,7 @@ It is a project in the HighTech workspace, not a harness plugin.
 - Done: #1 skeleton (PR #9), logo concepts (PR #10), final logo (PR #12), one-page site with animations (#2, PR #14), real photos for 6 pieces, process and about (#5, PR #16), sea-themed piece names approved by Rafa: Alga, Castanha, Moranguete, Âncora, Coral, Pôr do Sol (PRs #18, #19; slugs keep the old names). "About" copy approved.
 - Look: handmade neo-brutalism in Sarah's colors (ADR 0001). Logo = moss starburst + her signature (`src/assets/brand/`, `Logo.astro`).
 - Raw photos/videos in `materiais/` (git-ignored, videos muted and renamed by content).
-- In review: #4 gallery/lightbox (PR #17). Next: #6 (performance/a11y/SEO), #7 (Cloudflare Pages), #8 (domain).
+- Done: #4 gallery with lightbox, swipe and video (PR #17). Next: #6 (performance/a11y/SEO), #7 (first version on GitHub Pages for Sarah to see); #8 (domain) and Cloudflare later.
 - Open questions for Rafa: cut a 2 s clip from `macrame-antigo-painel-pronto.mp4`?; prices on the site (default: no).
 
 ## Stack
