@@ -10,10 +10,12 @@ A gift from Rafa to his girlfriend, Sarah Fernandes, who runs the crochet atelie
 It is a project in the HighTech workspace, not a harness plugin.
 
 ## Status (12/12/2026)
-- Repo: https://github.com/HightTechSolutions/atelie-nos-do-mar (private, created from the template). Issues #1 to #8 on the org board (P0: #1 skeleton, #2 page, #3 manual v2).
-- #1 (Astro skeleton) done on branch `1-esqueleto-astro`: config, base layout, brand tokens, fonts, `src/data/pieces.ts` with placeholder pieces.
-- Neo-brutalist direction, Sarah's palette and story recorded (12/12). Logo final = Estrela in moss/dark orange (`src/assets/brand/`, `Logo.astro`).
-- Raw photos/videos in `materiais/` (git-ignored, videos muted). Next: #2 (one-page site + animations), #3 (manual v2), #5 (curate photos).
+- Repo: https://github.com/HightTechSolutions/atelie-nos-do-mar (private). Issues #1 to #8 on the org board.
+- Done: #1 skeleton (PR #9), logo concepts (PR #10), manual v2 at `/manual` (PR #11, issue #3), final logo (PR #12).
+- Look: handmade neo-brutalism in Sarah's colors (ADR 0001). Logo = moss starburst + her signature (`src/assets/brand/`, `Logo.astro`).
+- Raw photos/videos in `materiais/` (git-ignored, videos muted and renamed by content).
+- Next: #2 (one-page site + animations, P0), then #5 (curate photos into `src/assets/pieces/`), #4 (gallery/lightbox, web-friendly video transcodes from 8K HEVC).
+- Open questions for Rafa: cut a 2 s clip from `macrame-antigo-painel-pronto.mp4`?; prices on the site (default: no).
 
 ## Stack
 - Astro (static output, zero JS by default, `astro:assets` image optimization, content via a data file)
