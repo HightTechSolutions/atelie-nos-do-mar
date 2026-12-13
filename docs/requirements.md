@@ -9,7 +9,8 @@ Gift from Rafa to his girlfriend, **Sarah Fernandes** (owner of Ateliê Nós do 
 ## Visual direction (decided 12/12/2026, see `docs/decisions/0001-neo-brutalism.md`)
 - **Handmade neo-brutalism**: heavy grotesque titles (Archivo Black), thick black outlines, solid offset shadows, bento-style cards, stickers/badges, pill tags. Her real photos fill the cards; Caveat handwriting as notes.
 - Palette: moss green + brown lead, darker orange (#D0611C) as accent, black and warm white as base. Pink/raspberry from her first posts only as small details.
-- Logo: concepts in `docs/brand/logo-concepts.html` (published privately at https://claude.ai/artifact/XdmRnUFNt6HdkWbgCEPogJ). Rafa's favorite so far: **3, Estrela** (her current signature logo inside a starburst). Color variant still open; worth a moss/brown version.
+- Logo (final, 12/12/2026): **concept 3, Estrela**: her signature "Nós" in a dark-orange disc inside a **moss** starburst, hard black shadow, warm-white wave. Files: `src/assets/brand/logo-estrela.svg` (main), `logo-estrela-marrom.svg` (brown variant), `logo-1-tinta.svg` (one ink, for stamps/labels); site component `src/components/Logo.astro` (`horizontal` prop adds "ateliê / nós do mar"); favicon `public/favicon.svg`. All concepts: `docs/brand/logo-concepts.html` (artifact https://claude.ai/artifact/XdmRnUFNt6HdkWbgCEPogJ).
+- Idea parked for a later round: a **shell** mark (concha do mar = ponto concha do crochê, fan lines from the center, scalloped edge). Keep her palette, not the coral/teal one that came with it.
 
 ## Brand (read from https://www.instagram.com/atelienosdomar/ on 12/12/2026)
 - Name: **Ateliê Nós do Mar**. Handle `@atelienosdomar`. Bio: ".-. peças artesanais / .-. encomendas via DM".

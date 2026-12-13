@@ -12,7 +12,7 @@ It is a project in the HighTech workspace, not a harness plugin.
 ## Status (12/12/2026)
 - Repo: https://github.com/HightTechSolutions/atelie-nos-do-mar (private, created from the template). Issues #1 to #8 on the org board (P0: #1 skeleton, #2 page, #3 manual v2).
 - #1 (Astro skeleton) done on branch `1-esqueleto-astro`: config, base layout, brand tokens, fonts, `src/data/pieces.ts` with placeholder pieces.
-- Neo-brutalist direction, Sarah's palette and story recorded (12/12). Logo concepts in `docs/brand/`; favorite = 3 (Estrela), color still open.
+- Neo-brutalist direction, Sarah's palette and story recorded (12/12). Logo final = Estrela in moss/dark orange (`src/assets/brand/`, `Logo.astro`).
 - Raw photos/videos in `materiais/` (git-ignored, videos muted). Next: #2 (one-page site + animations), #3 (manual v2), #5 (curate photos).
 
 ## Stack
