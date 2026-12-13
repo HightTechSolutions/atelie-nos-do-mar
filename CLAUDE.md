@@ -15,7 +15,7 @@ It is a project in the HighTech workspace, not a harness plugin.
 - Look: handmade neo-brutalism in Sarah's colors (ADR 0001). Logo = moss starburst + her signature (`src/assets/brand/`, `Logo.astro`).
 - Raw photos/videos in `materiais/` (git-ignored, videos muted and renamed by content).
 - Next: #4 (gallery/lightbox, web-friendly video transcodes from 8K HEVC).
-- Open questions for Rafa: piece names "Vermelha" and "Caramelo" are provisional (ask Sarah); cut a 2 s clip from `macrame-antigo-painel-pronto.mp4`?; prices on the site (default: no).
+- Open questions for Rafa: cut a 2 s clip from `macrame-antigo-painel-pronto.mp4`?; prices on the site (default: no).
 
 ## Stack
 - Astro (static output, zero JS by default, `astro:assets` image optimization, content via a data file)

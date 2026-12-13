@@ -20,13 +20,13 @@ export interface Piece {
 }
 
 // Her real pieces (originals she sent, curated from materiais/ in issue #5).
-// Names come from how she calls them; "Vermelha" and "Caramelo" are provisional.
+// Names come from how she calls them; "Cereja" and "Tangerina" named by Rafa (12/12).
 export const pieces: Piece[] = [
   {
     slug: 'flores',
     name: 'Flores',
     text: 'Verde musgo com flores de crochê e um miolo laranja. Um jardim pra levar no ombro.',
-    photos: ['flores-1.jpg', 'flores-2.jpg', 'flores-3.jpg'],
+    photos: ['flores-1.jpg', 'flores-3.jpg'],
     colors: ['#5a6b35', '#d0611c'],
     material: 'fio de malha',
   },
@@ -41,9 +41,9 @@ export const pieces: Piece[] = [
   {
     slug: 'moranguete',
     name: 'Moranguete',
-    text: 'Vermelho e rosa mesclados, alça trançada. A mais doce do ateliê.',
+    text: 'Dois tons de rosa mesclados, alça trançada. A mais doce do ateliê.',
     photos: ['moranguete-1.jpg', 'moranguete-2.jpg', 'moranguete-3.jpg'],
-    colors: ['#c2123f', '#f2a7b8'],
+    colors: ['#e0245e', '#f2a7b8'],
     material: 'fio de malha',
   },
   {
@@ -55,19 +55,19 @@ export const pieces: Piece[] = [
     material: 'fio de malha',
   },
   {
-    slug: 'vermelha',
-    name: 'Vermelha',
-    text: 'Vermelho vivo, alça fininha e franjinhas nas pontas.',
-    photos: ['vermelha-1.jpg', 'vermelha-2.jpg'],
-    colors: ['#b3122f', '#e04a5f'],
+    slug: 'cereja',
+    name: 'Cereja',
+    text: 'Rosa cereja, alça fininha e franjinhas nas pontas.',
+    photos: ['cereja-1.jpg', 'cereja-2.jpg'],
+    colors: ['#d81b4f', '#ef6f93'],
     material: 'fio de malha',
   },
   {
-    slug: 'caramelo',
-    name: 'Caramelo',
-    text: 'Cor de caramelo, alça trançada. Uma das primeiras, e ainda das favoritas.',
-    photos: ['caramelo-1.jpg'],
-    colors: ['#b5652b', '#7a3f1a'],
+    slug: 'tangerina',
+    name: 'Tangerina',
+    text: 'Laranja quentinho, alça trançada. Uma das primeiras, e ainda das favoritas.',
+    photos: ['tangerina-1.jpg'],
+    colors: ['#c8692c', '#d0611c'],
     material: 'fio de malha',
   },
 ];
