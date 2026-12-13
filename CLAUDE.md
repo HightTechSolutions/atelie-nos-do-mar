@@ -5,13 +5,13 @@ Team rules come from the `hightech` plugin (harness repo). This file holds only 
 ## What this is
 A gift from Rafa to his girlfriend, Sarah Fernandes, who runs the crochet atelier **Ateliê Nós do Mar** (https://www.instagram.com/atelienosdomar/). Two deliverables:
 1. A **showcase website**: simple, modern, chic, "designer" level, in the style of her Instagram, to promote her work. Rafa will host it on the web. She will keep updating it with Rafa through Claude (new photos, videos, pieces), so adding content must be trivial.
-2. A **visual recording manual** for her new filming kit (tripod, light, iPhone). The first version was rejected; see `docs/specs/001-manual-gravacao/spec.md`.
+2. The recording manual for her filming kit is **not** part of this repo: it is a PDF Rafa keeps outside (decided 12/12). The site must stay secret until she gets it.
 
 It is a project in the HighTech workspace, not a harness plugin.
 
 ## Status (12/12/2026)
 - Repo: https://github.com/HightTechSolutions/atelie-nos-do-mar (private). Issues #1 to #8 on the org board.
-- Done: #1 skeleton (PR #9), logo concepts (PR #10), manual v2 at `/manual` (PR #11, issue #3), final logo (PR #12), one-page site with animations (#2).
+- Done: #1 skeleton (PR #9), logo concepts (PR #10), final logo (PR #12), one-page site with animations (#2).
 - Look: handmade neo-brutalism in Sarah's colors (ADR 0001). Logo = moss starburst + her signature (`src/assets/brand/`, `Logo.astro`).
 - Raw photos/videos in `materiais/` (git-ignored, videos muted and renamed by content).
 - Next: #5 (curate photos into `src/assets/pieces/`), #4 (gallery/lightbox, web-friendly video transcodes from 8K HEVC).
@@ -39,7 +39,7 @@ Must work on Windows, macOS and Linux (team rule).
 - Pieces/photos come from one data file so new items need no layout changes.
 - Never download her Instagram media without asking Rafa; prefer originals she sends.
 - Raw media stays in `materiais/` (git-ignored, personal and heavy); only curated, resized copies go to `src/assets/pieces/`.
-- Copy is warm and short, never condescending (Rafa's feedback on the first manual).
+- Copy is warm and short, never condescending.
 
 ## Code map
 - Copy and links (DM, Instagram): `src/data/site.ts`; home page sections (hero, process, about, order): `src/data/home.ts`
@@ -53,6 +53,5 @@ Root holds only `README.md` and this file; documentation lives in `docs/`.
 - Requirements, brand, Sarah's story and colors: `docs/requirements.md`
 - Logo concepts: `docs/brand/logo-concepts.html`
 - Architecture and decisions: `docs/architecture.md`, `docs/decisions/`
-- Recording manual (brief + feedback + kit bought): `docs/specs/001-manual-gravacao/spec.md`
 - Deploy: `docs/deploy.md`
 - Traps and learnings: `docs/knowledge/INDEX.md`

@@ -1,6 +1,6 @@
 # Ateliê Nós do Mar
 
-Site vitrine do Ateliê Nós do Mar (peças artesanais em crochê e fio de malha) e manual visual de gravação de vídeos.
+Site vitrine do Ateliê Nós do Mar (peças artesanais em crochê e fio de malha).
 
 ## Run locally
 ```
