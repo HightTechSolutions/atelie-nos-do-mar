@@ -1,0 +1,47 @@
+---
+// The hand-drawn "thread" between sections: a wavy line with a knot in the
+// middle. The page script draws it as you scroll (DrawSVG); without JS or
+// with reduced motion it is simply drawn, static.
+interface Props {
+  color?: string;
+  /** Mirror it so consecutive threads don't look copy-pasted. */
+  flip?: boolean;
+}
+const { color = 'var(--brown)', flip = false } = Astro.props;
+---
+
+<div class:list={['thread', { 'thread--flip': flip }]} aria-hidden="true">
+  <svg viewBox="0 0 1200 140" focusable="false">
+    <path
+      data-thread
+      d="M-10 78 C120 20 250 128 400 74 S600 26 690 70 C730 92 800 112 792 72 C784 30 716 40 736 82 C758 124 880 112 990 64 S1140 36 1210 70"
+      fill="none"
+      stroke={color}
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+  </svg>
+</div>
+
+<style>
+  .thread {
+    width: 100%;
+    margin-block: clamp(1.5rem, 4vw, 3rem);
+  }
+  .thread--flip {
+    transform: scaleX(-1);
+  }
+  .thread svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  /* The SVG scales with the width: a thicker stroke keeps it ~4px on phones. */
+  .thread path {
+    stroke-width: 13;
+  }
+  @media (min-width: 48rem) {
+    .thread path {
+      stroke-width: 6;
+    }
+  }
+</style>
