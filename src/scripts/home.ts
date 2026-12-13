@@ -67,7 +67,8 @@ mm.add('(prefers-reduced-motion: no-preference)', () => {
     gsap.from(el, { y: 70, rotate: 6, autoAlpha: 0, duration: 1, ease, clearProps, scrollTrigger: inView(el) });
   });
 
-  gsap.from('[data-hero-photo]', { y: 80, rotate: 10, autoAlpha: 0, duration: 1.3, ease, delay: 0.2, clearProps });
+  // No fade here: the photo is the LCP element and must stay visible (see index.astro).
+  gsap.from('[data-hero-photo]', { y: 80, rotate: 10, duration: 1.3, ease, delay: 0.2, clearProps });
   gsap.from('[data-pop]', { scale: 0, rotate: -40, duration: 0.7, ease: 'back.out(2)', delay: 0.9, clearProps });
 
   // The thread draws itself while it crosses the screen.

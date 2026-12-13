@@ -9,6 +9,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
+    "og": "node scripts/og/render.mjs",
     "video": "node scripts/video.mjs"
   },
   "engines": {

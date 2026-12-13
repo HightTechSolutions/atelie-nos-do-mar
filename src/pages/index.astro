@@ -65,7 +65,7 @@ function mediaCount(photos: number, video: boolean) {
       </div>
       <figure class="hero__photo" data-hero-photo>
         <div class="card">
-          <Image src={hero.photo} alt={hero.photoAlt} widths={[480, 800, 1200]} sizes="(min-width: 56rem) 40vw, 90vw" loading="eager" fetchpriority="high" />
+          <Picture src={hero.photo} alt={hero.photoAlt} formats={['avif', 'webp']} widths={[480, 640, 800, 1200]} sizes="(min-width: 56rem) 40vw, 90vw" loading="eager" fetchpriority="high" />
         </div>
         <span class="sticker" data-pop>{hero.sticker}</span>
         <figcaption class="hand note">{hero.note} ↓</figcaption>
@@ -106,7 +106,7 @@ function mediaCount(photos: number, video: boolean) {
                 {hasMedia ? (
                   <button type="button" class="piece__media piece__open" data-open-piece={piece.slug} aria-haspopup="dialog" aria-label={`Ver ${piece.name}: ${count}`}>
                     {cover && (
-                      <Picture src={cover} alt="" formats={['avif', 'webp']} widths={[400, 800, 1200]} sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 90vw" />
+                      <Picture src={cover} alt="" formats={['avif', 'webp']} widths={[400, 640, 800, 1200]} sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 90vw" />
                     )}
                     <span class="piece__count" aria-hidden="true">{piece.video && <b>▶</b>}{count}</span>
                   </button>
@@ -211,9 +211,13 @@ function mediaCount(photos: number, video: boolean) {
 
 <style>
   :global(.motion-pending) #hero-h,
-  :global(.motion-pending) [data-hero-photo],
   :global(.motion-pending) [data-pop] {
     visibility: hidden;
+  }
+  /* The hero photo is the LCP: keep it painted from the first frame, already in
+     the start pose of its entrance (home.ts animates transform only, no fade). */
+  :global(.motion-pending) [data-hero-photo] {
+    transform: translateY(80px) rotate(10deg);
   }
 
   /* ---------- skip link + header ---------- */
@@ -484,9 +488,19 @@ function mediaCount(photos: number, video: boolean) {
   .piece__open:hover :global(img) {
     scale: 1.04;
   }
+  /* Double ring (ink + paper) so focus shows on any photo, even a moss bag. */
   .piece__open:focus-visible {
-    outline: 3px solid var(--moss);
-    outline-offset: -6px;
+    outline: 4px solid var(--ink);
+    outline-offset: -4px;
+  }
+  .piece__open:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    z-index: 1;
+    border: 3px solid var(--paper);
+    border-radius: inherit;
+    pointer-events: none;
   }
   .piece__count {
     position: absolute;
@@ -667,7 +681,7 @@ function mediaCount(photos: number, video: boolean) {
     box-shadow: var(--shadow-lg);
   }
   .order .eyebrow {
-    color: color-mix(in srgb, var(--paper) 80%, var(--moss));
+    color: var(--paper);
   }
   .order h2 {
     max-width: 12ch;
@@ -675,7 +689,7 @@ function mediaCount(photos: number, video: boolean) {
   .order__logo {
     position: absolute;
     top: -3.5rem;
-    right: -1rem;
+    right: 0; /* a negative offset pushed the page 3px sideways at 375px */
     width: 7rem;
   }
   .order__logo :global(svg) {
