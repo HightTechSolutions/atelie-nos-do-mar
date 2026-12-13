@@ -46,7 +46,11 @@ async function video(piece: Piece): Promise<Slide> {
     throw new Error(`[pieces] video "${file}" not found in public/videos/ (make it with: npm run video)`);
   }
   // No poster given: the cover photo stands in.
-  const still = pieceImage(piece.poster ?? piece.photos[0]);
+  const stillName = piece.poster ?? piece.photos[0];
+  if (!stillName) {
+    throw new Error(`[pieces] "${piece.slug}" has a video but no photo or poster (npm run video makes the poster)`);
+  }
+  const still = pieceImage(stillName);
   const [poster, thumb] = await Promise.all([
     getImage({ src: still, width: 720, format: 'webp' }),
     getImage({ src: still, width: 160, format: 'webp' }),

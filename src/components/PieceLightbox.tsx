@@ -38,6 +38,7 @@ export default function PieceLightbox({ pieces, children }: Props) {
   const opener = useRef<HTMLElement | null>(null);
   const direction = useRef(0);
   const swipeX = useRef<number | null>(null);
+  const pressedBackdrop = useRef(false);
   const [slug, setSlug] = useState<string | null>(null);
   const [index, setIndex] = useState(0);
   const [reduced, setReduced] = useState(false);
@@ -105,12 +106,19 @@ export default function PieceLightbox({ pieces, children }: Props) {
   }
 
   // A click on the dialog itself (not on the panel) is a click on the backdrop.
+  // It must also start there: dragging to select the text and letting go
+  // outside the panel fires a click on the dialog too, and must not close it.
+  function onDialogPointerDown(e: PointerEvent) {
+    pressedBackdrop.current = e.target === dialog.current;
+  }
   function onDialogClick(e: MouseEvent) {
-    if (e.target === dialog.current) dialog.current.close();
+    if (e.target === dialog.current && pressedBackdrop.current) dialog.current.close();
+    pressedBackdrop.current = false;
   }
 
   function onPointerDown(e: PointerEvent) {
-    if (e.pointerType !== 'mouse') swipeX.current = e.clientX;
+    // Dragging the video's native scrubber is not a swipe.
+    if (e.pointerType !== 'mouse' && (e.target as HTMLElement).tagName !== 'VIDEO') swipeX.current = e.clientX;
   }
   function onPointerUp(e: PointerEvent) {
     if (swipeX.current === null) return;
@@ -151,6 +159,7 @@ export default function PieceLightbox({ pieces, children }: Props) {
         className="lb"
         aria-labelledby="lb-title"
         onClose={onClose}
+        onPointerDown={onDialogPointerDown}
         onClick={onDialogClick}
         onKeyDown={onKeyDown}
         data-lenis-prevent
