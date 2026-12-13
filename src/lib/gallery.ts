@@ -6,6 +6,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Piece } from '../data/pieces';
 import { pieceImage } from './media';
+import { withBase } from './url';
 
 export type Slide =
   | { kind: 'photo'; avif: string; webp: string; src: string; width: number; height: number; thumb: string }
@@ -55,7 +56,7 @@ async function video(piece: Piece): Promise<Slide> {
     getImage({ src: still, width: 720, format: 'webp' }),
     getImage({ src: still, width: 160, format: 'webp' }),
   ]);
-  return { kind: 'video', src: `/videos/${file}`, poster: poster.src, thumb: thumb.src };
+  return { kind: 'video', src: withBase(`videos/${file}`), poster: poster.src, thumb: thumb.src };
 }
 
 /** Pieces with at least one photo or a video; the rest have nothing to show yet. */

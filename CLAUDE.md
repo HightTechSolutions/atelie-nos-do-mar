@@ -40,6 +40,7 @@ Must work on Windows, macOS and Linux (team rule).
 - Never download her Instagram media without asking Rafa; prefer originals she sends.
 - Raw media stays in `materiais/` (git-ignored, personal and heavy); only curated, resized copies go to `src/assets/pieces/`.
 - Copy is warm and short, never condescending.
+- The site lives under a sub-path on GitHub Pages (`base` in `astro.config.mjs`): link files in `public/` with `withBase()` from `src/lib/url.ts`, never a bare `/file`.
 
 ## Code map
 - Copy and links (DM, Instagram): `src/data/site.ts`; home page sections (hero, process, about, order): `src/data/home.ts`
