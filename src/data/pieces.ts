@@ -56,8 +56,6 @@ export const pieces: Piece[] = [
     photos: ['flores-1.jpg', 'flores-3.jpg'],
     colors: ['#5a6b35', '#d0611c'],
     material: 'fio de malha',
-    size: { width: 26, height: 17, depth: 6, strap: '60 cm' }, // TODO medidas reais (fictício)
-    fits: 'celular, carteira e chaves', // TODO medidas reais (fictício)
   },
   {
     slug: 'marrom-charme',
@@ -66,8 +64,6 @@ export const pieces: Piece[] = [
     photos: ['marrom-charme-2.jpg', 'marrom-charme-3.jpg', 'marrom-charme-1.jpg'],
     colors: ['#4a2e1f'],
     material: 'fio de malha',
-    size: { width: 30, height: 18, depth: 7, strap: 'regulável até 120 cm' }, // TODO medidas reais (fictício)
-    fits: 'celular, carteira, garrafinha e óculos', // TODO medidas reais (fictício)
   },
   {
     slug: 'moranguete',
@@ -76,8 +72,6 @@ export const pieces: Piece[] = [
     photos: ['moranguete-1.jpg', 'moranguete-2.jpg', 'moranguete-3.jpg'],
     colors: ['#e0245e', '#f2a7b8'],
     material: 'fio de malha',
-    size: { width: 24, height: 16, depth: 5, strap: '60 cm' }, // TODO medidas reais (fictício)
-    fits: 'celular, carteira e chaves', // TODO medidas reais (fictício)
   },
   {
     slug: 'preto-argola',
@@ -86,8 +80,6 @@ export const pieces: Piece[] = [
     photos: ['preto-argola-2.jpg', 'preto-argola-4.jpg'],
     colors: ['#1b1713', '#9a9a9a'],
     material: 'fio de malha',
-    size: { width: 28, height: 18, depth: 6, strap: '115 cm' }, // TODO medidas reais (fictício)
-    fits: 'celular, carteira, garrafinha e chaves', // TODO medidas reais (fictício)
   },
   {
     slug: 'cereja',
@@ -96,8 +88,6 @@ export const pieces: Piece[] = [
     photos: ['cereja-1.jpg', 'cereja-2.jpg'],
     colors: ['#d81b4f', '#9a9a9a'],
     material: 'fio de malha',
-    size: { width: 22, height: 14, strap: '110 cm' }, // TODO medidas reais (fictício)
-    fits: 'celular e cartões', // TODO medidas reais (fictício)
   },
   {
     slug: 'tangerina',
@@ -106,8 +96,6 @@ export const pieces: Piece[] = [
     photos: ['tangerina-2.jpg', 'tangerina-3.jpg', 'tangerina-4.jpg'],
     colors: ['#c8692c', '#d0611c'],
     material: 'fio de malha',
-    size: { width: 30, height: 15, depth: 5, strap: '55 cm' }, // TODO medidas reais (fictício)
-    fits: 'celular, carteira e óculos', // TODO medidas reais (fictício)
   },
   // New pieces from 13/12 (WhatsApp photos, before the studio background treatment).
   {
@@ -117,21 +105,15 @@ export const pieces: Piece[] = [
     photos: ['mangue-1.jpg', 'mangue-2.jpg', 'mangue-3.jpg', 'mangue-4.jpg'],
     colors: ['#5a6b35', '#d8cbb3'],
     material: 'fio de malha',
-    size: { width: 16, height: 22, strap: '130 cm' }, // TODO medidas reais (fictício)
-    fits: 'celular, cartões e chaves', // TODO medidas reais (fictício)
   },
   {
     slug: 'vela',
     name: 'Vela', // nome provisório
     text: 'Preta, com o recorte em V de uma vela ao vento e argolas prateadas na alça.',
     photos: ['vela-1.jpg', 'vela-2.jpg', 'vela-3.jpg'],
-    // The 'preto-argola' video always showed this V-cut bag, not Âncora (fixed 13/12).
-    video: 'preto-argola.mp4',
-    poster: 'preto-argola-poster.jpg',
+    // Videos are off the site for now (Rafa, 13/12). The V-cut video is public/videos/preto-argola.mp4.
     colors: ['#1b1713', '#9a9a9a'],
     material: 'fio de malha',
-    size: { width: 28, height: 26, strap: '60 cm' }, // TODO medidas reais (fictício)
-    fits: 'celular, carteira, garrafinha e um casaquinho', // TODO medidas reais (fictício)
   },
   {
     slug: 'corrente',
@@ -140,7 +122,5 @@ export const pieces: Piece[] = [
     photos: ['corrente-1.jpg', 'corrente-2.jpg', 'corrente-3.jpg', 'corrente-4.jpg'],
     colors: ['#1b1713', '#c0c0c0'],
     material: 'fio de malha',
-    size: { width: 27, height: 18, depth: 6, strap: '50 cm' }, // TODO medidas reais (fictício)
-    fits: 'celular, carteira e garrafinha', // TODO medidas reais (fictício)
   },
 ];

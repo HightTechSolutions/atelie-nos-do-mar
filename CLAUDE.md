@@ -15,6 +15,7 @@ It is a project in the HighTech workspace, not a harness plugin.
 - Look: handmade neo-brutalism in Sarah's colors (ADR 0001). Logo = moss starburst + her signature (`src/assets/brand/`, `Logo.astro`).
 - Raw photos/videos in `materiais/` (git-ignored, videos muted and renamed by content).
 - Done: #4 gallery with lightbox, swipe and video (PR #17, follow-ups #20), #6 performance/a11y/sharing (PR #22, Lighthouse mobile 95/100/100/100), #7 GitHub Pages (PR #21). Sent to Sarah for feedback (12/12). Next: her feedback; #8 (domain) and Cloudflare later.
+- 13/12: 9 pieces (new: Mangue, Vela, Corrente, names provisional), studio-beige photo treatment (#29, tool in `materiais/tratadas/_tool/treat2.py`, run alone: 8 GB machine), size guide popover, process detail photo. Pending: Sarah's photo review, real measures, "preço especial" tag, metal tag (#30).
 - Open questions for Rafa: cut a 2 s clip from `macrame-antigo-painel-pronto.mp4`?; prices on the site (default: no).
 
 ## Stack
@@ -45,7 +46,7 @@ Must work on Windows, macOS and Linux (team rule).
 ## Code map
 - Copy and links (DM, Instagram): `src/data/site.ts`; home page sections (hero, process, about, order): `src/data/home.ts`
 - Home animations (Lenis, SplitText, DrawSVG thread, reveals via `data-*` hooks): `src/scripts/home.ts`; thread divider: `src/components/Thread.astro`
-- Pieces: `src/data/pieces.ts` + photos in `src/assets/pieces/` (referenced by file name; no photo = illustrated placeholder); optional `size` (cm) and `fits` show on the card and lightbox (values marked `TODO medidas reais (fictício)` are placeholders); size guide copy in `home.pieces.sizeGuide`
+- Pieces: `src/data/pieces.ts` + photos in `src/assets/pieces/` (referenced by file name; no photo = illustrated placeholder); optional `size` (cm) and `fits` show on the card and lightbox (no size = "Medidas: —"; real measures pending from Sarah); the measures link opens the size guide popover (`#guia-medidas`, copy in `home.pieces.sizeGuide`); videos are off the site for now (13/12)
 - Gallery lightbox (#4): React island `src/components/PieceLightbox.tsx` wrapping the static grid; slides (AVIF/WebP srcsets, video) built at build time in `src/lib/gallery.ts`
 - Videos: `npm run video -- <raw.mp4> <slug>` makes `public/videos/<slug>.mp4` (720x1280 H.264, no audio) + poster in `src/assets/pieces/`; ffmpeg comes from the `ffmpeg-static` dev dependency
 - Brand tokens (colors, fonts, spacing): `src/styles/global.css`

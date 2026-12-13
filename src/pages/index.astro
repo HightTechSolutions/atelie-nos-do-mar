@@ -118,11 +118,10 @@ function mediaCount(photos: number, video: boolean) {
                 <div class="piece__body">
                   <h3>{piece.name}</h3>
                   <p>{piece.text}</p>
-                  {piece.size && (
-                    <button type="button" class="piece__size size-hint" popovertarget="guia-medidas" aria-label={`${sizeLabel(piece.size)}. Como escolher o tamanho`}>
-                      {sizeLabel(piece.size)} <span class="size-hint__i" aria-hidden="true">?</span>
-                    </button>
-                  )}
+                  {/* No real measures yet (13/12): show a dash, the guide still opens. */}
+                  <button type="button" class="piece__size size-hint" popovertarget="guia-medidas" aria-label={`Medidas: ${piece.size ? sizeLabel(piece.size) : 'em breve'}. Como escolher o tamanho`}>
+                    Medidas: {piece.size ? sizeLabel(piece.size) : '—'} <span class="size-hint__i" aria-hidden="true">?</span>
+                  </button>
                   {piece.fits && <p class="piece__size">Cabe: {piece.fits}</p>}
                   <div class="piece__meta">
                     <span class="pill">{piece.material}</span>

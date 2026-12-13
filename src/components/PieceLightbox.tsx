@@ -226,13 +226,11 @@ export default function PieceLightbox({ pieces, sizeGuide, children }: Props) {
               <p className="lb__count" aria-live="polite">{slideLabel(piece.slides, index)}</p>
               <h2 id="lb-title">{piece.name}</h2>
               <p className="lb__text">{piece.text}</p>
-              {(piece.size || piece.fits) && (
-                <dl className="lb__size">
-                  {piece.size && (<><dt>Medidas</dt><dd>{piece.size}</dd></>)}
-                  {piece.fits && (<><dt>Cabe</dt><dd>{piece.fits}</dd></>)}
-                </dl>
-              )}
-              {piece.size && sizeGuide && (
+              <dl className="lb__size">
+                <dt>Medidas</dt><dd>{piece.size || '—'}</dd>
+                {piece.fits && (<><dt>Cabe</dt><dd>{piece.fits}</dd></>)}
+              </dl>
+              {sizeGuide && (
                 <details className="lb__guide">
                   <summary>{sizeGuide.title}</summary>
                   <ul>
