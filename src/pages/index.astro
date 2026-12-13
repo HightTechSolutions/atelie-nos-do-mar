@@ -10,7 +10,7 @@ import Thread from '../components/Thread.astro';
 import PiecePlaceholder from '../components/PiecePlaceholder.astro';
 import { site } from '../data/site';
 import { home } from '../data/home';
-import { pieces } from '../data/pieces';
+import { pieces, sizeLabel } from '../data/pieces';
 import { pieceImage } from '../lib/media';
 import { lightboxPieces } from '../lib/gallery';
 import PieceLightbox from '../components/PieceLightbox';
@@ -118,6 +118,8 @@ function mediaCount(photos: number, video: boolean) {
                 <div class="piece__body">
                   <h3>{piece.name}</h3>
                   <p>{piece.text}</p>
+                  {piece.size && <p class="piece__size">{sizeLabel(piece.size)}</p>}
+                  {piece.fits && <p class="piece__size">Cabe: {piece.fits}</p>}
                   <div class="piece__meta">
                     <span class="pill">{piece.material}</span>
                     <span class="dots" role="img" aria-label={`${piece.colors.length} cores`}>
@@ -131,6 +133,13 @@ function mediaCount(photos: number, video: boolean) {
         }
       </ul>
       </PieceLightbox>
+      <aside class="sizes card" aria-labelledby="sizes-h" data-reveal>
+        <h3 id="sizes-h">{home.pieces.sizeGuide.title}</h3>
+        <ul>
+          {home.pieces.sizeGuide.items.map((it) => <li><b>{it.label}:</b> {it.text}</li>)}
+        </ul>
+        <p class="hand"><a href={site.dmUrl} target="_blank" rel="noopener">{home.pieces.sizeGuide.cta}</a></p>
+      </aside>
     </section>
 
     <div class="wrap"><Thread color="var(--moss)" /></div>
@@ -536,6 +545,36 @@ function mediaCount(photos: number, video: boolean) {
   .piece__body p {
     color: var(--ink-soft);
     font-size: 0.95rem;
+  }
+  .piece__body .piece__size {
+    margin-top: -0.2rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .piece__body .piece__size + .piece__size {
+    margin-top: -0.5rem;
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+  .sizes {
+    margin-top: clamp(2.5rem, 6vw, 3.5rem);
+    padding: clamp(1.2rem, 3vw, 1.8rem);
+    display: grid;
+    gap: 0.8rem;
+    max-width: 46rem;
+  }
+  .sizes ul {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .sizes .hand {
+    font-size: 1.35rem;
+  }
+  .sizes .hand a {
+    color: var(--moss);
   }
   .piece__meta {
     display: flex;

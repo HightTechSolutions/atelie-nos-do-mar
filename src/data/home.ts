@@ -33,6 +33,15 @@ export const home = {
     eyebrow: 'do ateliê',
     title: 'As peças',
     note: 'gostou de uma? faço na sua cor',
+    sizeGuide: {
+      title: 'Como escolher o tamanho',
+      items: [
+        { label: 'Pro dia a dia leve', text: 'celular, cartões e chaves: as menores dão conta' },
+        { label: 'Com garrafinha', text: 'uma de 500 ml em pé pede 18 cm de altura ou mais' },
+        { label: 'Com carteira', text: 'carteira de bolso cabe a partir de uns 22 cm de largura' },
+      ],
+      cta: 'Ficou na dúvida? Me chama na DM que eu mando as medidas certinhas.',
+    },
   },
 
   process: {

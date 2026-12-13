@@ -22,6 +22,27 @@ export interface Piece {
   colors: string[];
   /** e.g. 'fio de malha', 'crochê'. */
   material: string;
+  /** Optional measurements in cm, shown as "25 × 18 cm · alça 110 cm". */
+  size?: PieceSize;
+  /** Optional: what fits inside, short ("celular, carteira e chaves"). */
+  fits?: string;
+}
+
+export interface PieceSize {
+  /** Width in cm. */
+  width: number;
+  /** Height in cm (without the strap). */
+  height: number;
+  /** Depth of the base in cm, when it has one. */
+  depth?: number;
+  /** Strap: a length ("110 cm") or a note ("regulável até 120 cm"). */
+  strap?: string;
+}
+
+/** "25 × 18 × 6 cm · alça 110 cm" */
+export function sizeLabel(size: PieceSize): string {
+  const dims = [size.width, size.height, size.depth].filter((n) => n != null).join(' × ');
+  return size.strap ? `${dims} cm · alça ${size.strap}` : `${dims} cm`;
 }
 
 // Her real pieces (originals she sent, curated from materiais/ in issue #5).
@@ -35,14 +56,18 @@ export const pieces: Piece[] = [
     photos: ['flores-1.jpg', 'flores-3.jpg'],
     colors: ['#5a6b35', '#d0611c'],
     material: 'fio de malha',
+    size: { width: 26, height: 17, depth: 6, strap: '60 cm' }, // TODO medidas reais (fictício)
+    fits: 'celular, carteira e chaves', // TODO medidas reais (fictício)
   },
   {
     slug: 'marrom-charme',
     name: 'Castanha',
-    text: 'Marrom de terra, trama fechada e alças de tiras soltas. Vai com tudo, todo dia.',
-    photos: ['marrom-charme-1.jpg', 'marrom-charme-2.jpg'],
+    text: 'Marrom de terra e trama fechada. A alça é totalmente regulável: no ombro, transversal ou curtinha.',
+    photos: ['marrom-charme-1.jpg', 'marrom-charme-2.jpg', 'marrom-charme-3.jpg'],
     colors: ['#4a2e1f', '#c8662a'],
     material: 'fio de malha',
+    size: { width: 30, height: 18, depth: 7, strap: 'regulável até 120 cm' }, // TODO medidas reais (fictício)
+    fits: 'celular, carteira, garrafinha e óculos', // TODO medidas reais (fictício)
   },
   {
     slug: 'moranguete',
@@ -51,6 +76,8 @@ export const pieces: Piece[] = [
     photos: ['moranguete-1.jpg', 'moranguete-2.jpg', 'moranguete-3.jpg'],
     colors: ['#e0245e', '#f2a7b8'],
     material: 'fio de malha',
+    size: { width: 24, height: 16, depth: 5, strap: '60 cm' }, // TODO medidas reais (fictício)
+    fits: 'celular, carteira e chaves', // TODO medidas reais (fictício)
   },
   {
     slug: 'preto-argola',
@@ -61,6 +88,8 @@ export const pieces: Piece[] = [
     poster: 'preto-argola-poster.jpg',
     colors: ['#1b1713', '#9a9a9a'],
     material: 'fio de malha',
+    size: { width: 28, height: 18, depth: 6, strap: '115 cm' }, // TODO medidas reais (fictício)
+    fits: 'celular, carteira, garrafinha e chaves', // TODO medidas reais (fictício)
   },
   {
     slug: 'cereja',
@@ -69,13 +98,48 @@ export const pieces: Piece[] = [
     photos: ['cereja-1.jpg', 'cereja-2.jpg'],
     colors: ['#d81b4f', '#9a9a9a'],
     material: 'fio de malha',
+    size: { width: 22, height: 14, strap: '110 cm' }, // TODO medidas reais (fictício)
+    fits: 'celular e cartões', // TODO medidas reais (fictício)
   },
   {
     slug: 'tangerina',
     name: 'Pôr do Sol',
     text: 'Laranja quentinho, alça trançada. Uma das primeiras, e ainda das favoritas.',
-    photos: ['tangerina-1.jpg'],
+    photos: ['tangerina-2.jpg', 'tangerina-3.jpg', 'tangerina-4.jpg'],
     colors: ['#c8692c', '#d0611c'],
     material: 'fio de malha',
+    size: { width: 30, height: 15, depth: 5, strap: '55 cm' }, // TODO medidas reais (fictício)
+    fits: 'celular, carteira e óculos', // TODO medidas reais (fictício)
+  },
+  // New pieces from 13/12 (WhatsApp photos, before the studio background treatment).
+  {
+    slug: 'mare',
+    name: 'Maré', // nome provisório
+    text: 'Verde e bege mesclados, como onda chegando na areia. Transversal, pra levar o essencial de mãos livres.',
+    photos: ['mare-1.jpg', 'mare-2.jpg', 'mare-3.jpg', 'mare-4.jpg'],
+    colors: ['#5a6b35', '#d8cbb3'],
+    material: 'fio de malha',
+    size: { width: 16, height: 22, strap: '130 cm' }, // TODO medidas reais (fictício)
+    fits: 'celular, cartões e chaves', // TODO medidas reais (fictício)
+  },
+  {
+    slug: 'vela',
+    name: 'Vela', // nome provisório
+    text: 'Preta, com o recorte em V de uma vela ao vento e argolas prateadas na alça.',
+    photos: ['vela-1.jpg', 'vela-2.jpg', 'vela-3.jpg'],
+    colors: ['#1b1713', '#9a9a9a'],
+    material: 'fio de malha',
+    size: { width: 28, height: 26, strap: '60 cm' }, // TODO medidas reais (fictício)
+    fits: 'celular, carteira, garrafinha e um casaquinho', // TODO medidas reais (fictício)
+  },
+  {
+    slug: 'farol',
+    name: 'Farol', // nome provisório
+    text: 'Preta, com alça larga de crochê toda costurada de argolas prateadas. Brilha de longe.',
+    photos: ['farol-1.jpg', 'farol-2.jpg', 'farol-3.jpg', 'farol-4.jpg'],
+    colors: ['#1b1713', '#c0c0c0'],
+    material: 'fio de malha',
+    size: { width: 27, height: 18, depth: 6, strap: '50 cm' }, // TODO medidas reais (fictício)
+    fits: 'celular, carteira e garrafinha', // TODO medidas reais (fictício)
   },
 ];

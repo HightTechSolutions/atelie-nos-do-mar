@@ -162,6 +162,20 @@ html.lightbox-open {
   color: var(--ink-soft);
   max-width: 30rem;
 }
+.lb__size {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.7rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+.lb__size dt {
+  font-weight: 800;
+}
+.lb__size dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
 .lb__pill {
   justify-self: start;
   padding: 0.2em 0.9em;

@@ -4,7 +4,7 @@
 import { getImage } from 'astro:assets';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Piece } from '../data/pieces';
+import { sizeLabel, type Piece } from '../data/pieces';
 import { pieceImage } from './media';
 import { withBase } from './url';
 
@@ -17,6 +17,9 @@ export interface LightboxPiece {
   name: string;
   text: string;
   material: string;
+  /** "25 × 18 cm · alça 110 cm", when the piece has measurements. */
+  size?: string;
+  fits?: string;
   slides: Slide[];
 }
 
@@ -67,6 +70,8 @@ export async function lightboxPieces(pieces: readonly Piece[]): Promise<Lightbox
       name: piece.name,
       text: piece.text,
       material: piece.material,
+      size: piece.size && sizeLabel(piece.size),
+      fits: piece.fits,
       slides: [
         ...(await Promise.all(piece.photos.map(photo))),
         ...(piece.video ? [await video(piece)] : []),
