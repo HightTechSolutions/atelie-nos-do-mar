@@ -3,7 +3,7 @@
 // Copy in src/data/home.ts and site.ts; pieces in src/data/pieces.ts.
 // Animations in src/scripts/home.ts. Without JS or with reduced motion the
 // page is complete and static.
-import { Image } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Thread from '../components/Thread.astro';
@@ -12,9 +12,18 @@ import { site } from '../data/site';
 import { home } from '../data/home';
 import { pieces } from '../data/pieces';
 import { pieceImage } from '../lib/media';
+import { lightboxPieces } from '../lib/gallery';
+import PieceLightbox from '../components/PieceLightbox';
 
 const { nav, hero, marquee, process, about, order } = home;
 const tilts = ['-1.5deg', '1.2deg', '-0.8deg', '1.6deg'];
+const gallery = await lightboxPieces(pieces);
+
+/** "3 fotos", "3 fotos + vídeo", "vídeo": the badge on the card that opens the lightbox. */
+function mediaCount(photos: number, video: boolean) {
+  const p = photos === 0 ? '' : photos === 1 ? '1 foto' : `${photos} fotos`;
+  return [p, video && 'vídeo'].filter(Boolean).join(' + ');
+}
 ---
 
 <Base>
@@ -80,20 +89,30 @@ const tilts = ['-1.5deg', '1.2deg', '-0.8deg', '1.6deg'];
         <h2 id="pecas-h" data-split>{home.pieces.title}</h2>
         <p class="hand aside" data-reveal>{home.pieces.note}</p>
       </header>
+      <!-- The grid is static HTML; the island around it only adds the lightbox
+           (a click on a [data-open-piece] button opens that piece). -->
+      <PieceLightbox client:visible pieces={gallery}>
       <ul class="pieces">
         {
           pieces.map((piece, i) => {
             const cover = piece.photos[0] && pieceImage(piece.photos[0]);
+            const hasMedia = gallery.some((g) => g.slug === piece.slug);
+            const count = mediaCount(piece.photos.length, Boolean(piece.video));
             return (
               <li class="piece card" style={`--tilt: ${tilts[i % tilts.length]}`} data-rise>
                 {/* alt="" on purpose: the name and text right below describe the photo. */}
-                <div class="piece__media">
-                  {cover ? (
-                    <Image src={cover} alt="" widths={[400, 800, 1200]} sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 90vw" />
-                  ) : (
+                {hasMedia ? (
+                  <button type="button" class="piece__media piece__open" data-open-piece={piece.slug} aria-haspopup="dialog" aria-label={`Ver ${piece.name}: ${count}`}>
+                    {cover && (
+                      <Picture src={cover} alt="" formats={['avif', 'webp']} widths={[400, 800, 1200]} sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 90vw" />
+                    )}
+                    <span class="piece__count" aria-hidden="true">{piece.video && <b>▶</b>}{count}</span>
+                  </button>
+                ) : (
+                  <div class="piece__media">
                     <PiecePlaceholder colors={piece.colors} label={piece.name} id={piece.slug} />
-                  )}
-                </div>
+                  </div>
+                )}
                 <div class="piece__body">
                   <h3>{piece.name}</h3>
                   <p>{piece.text}</p>
@@ -109,6 +128,7 @@ const tilts = ['-1.5deg', '1.2deg', '-0.8deg', '1.6deg'];
           })
         }
       </ul>
+      </PieceLightbox>
     </section>
 
     <div class="wrap"><Thread color="var(--moss)" /></div>
@@ -438,6 +458,57 @@ const tilts = ['-1.5deg', '1.2deg', '-0.8deg', '1.6deg'];
   .piece__media {
     aspect-ratio: 3 / 4;
     border-bottom: var(--stroke);
+  }
+  .piece__media :global(picture) {
+    display: contents;
+  }
+  .piece__open {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-bottom: var(--stroke);
+    border-radius: calc(var(--radius) - 3px) calc(var(--radius) - 3px) 0 0;
+    overflow: hidden;
+    background: var(--paper-deep);
+    font: inherit;
+    color: inherit;
+    cursor: zoom-in;
+  }
+  .piece__open :global(img) {
+    transition: scale 0.5s var(--ease);
+  }
+  .piece__open:hover :global(img) {
+    scale: 1.04;
+  }
+  .piece__open:focus-visible {
+    outline: 3px solid var(--moss);
+    outline-offset: -6px;
+  }
+  .piece__count {
+    position: absolute;
+    right: 0.7rem;
+    bottom: 0.7rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.2em 0.8em;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper);
+    font-size: 0.8rem;
+    font-weight: 800;
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .piece__count b {
+    color: var(--orange);
+    font-size: 0.7em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .piece__open :global(img) {
+      transition: none;
+    }
   }
   .piece__body {
     display: grid;

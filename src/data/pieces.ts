@@ -1,6 +1,9 @@
 // The pieces shown in the gallery. To add one:
 // 1. drop the photo(s) in src/assets/pieces/ (jpg, png, webp or avif; convert iPhone HEIC to jpg)
 // 2. add an entry below with the file names in `photos`
+// 3. optional video: `npm run video -- materiais/videos/<file>.mp4 <slug>` and
+//    copy the `video` and `poster` lines it prints into the entry
+// Clicking a piece opens the lightbox with all its photos and the video.
 // A piece with no photo yet shows an illustrated placeholder in its colors.
 
 export interface Piece {
@@ -11,8 +14,10 @@ export interface Piece {
   text: string;
   /** File names inside src/assets/pieces/. The first one is the cover. */
   photos: string[];
-  /** Optional vertical video (9:16) inside public/videos/, e.g. 'bolsa-rosa.mp4'. */
+  /** Optional vertical video (9:16) inside public/videos/, made with `npm run video`. */
   video?: string;
+  /** Poster frame for the video, inside src/assets/pieces/ (also made by `npm run video`). */
+  poster?: string;
   /** Yarn colors, used for the placeholder and the color dots. */
   colors: string[];
   /** e.g. 'fio de malha', 'crochê'. */
@@ -51,6 +56,8 @@ export const pieces: Piece[] = [
     name: 'Preto com Argola',
     text: 'Preta, com argolas prateadas segurando a alça. Básica do jeito certo.',
     photos: ['preto-argola-1.jpg', 'preto-argola-2.jpg', 'preto-argola-3.jpg'],
+    video: 'preto-argola.mp4',
+    poster: 'preto-argola-poster.jpg',
     colors: ['#1b1713', '#9a9a9a'],
     material: 'fio de malha',
   },
