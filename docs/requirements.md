@@ -1,6 +1,6 @@
 # Requirements
 
-Gift from Rafa to his girlfriend, **Sarah Fernandes** (owner of Ateliê Nós do Mar). Two deliverables: the site and the recording manual (`docs/specs/001-manual-gravacao/spec.md`). The manual ends with a "surprise": the link to the site.
+Gift from Rafa to his girlfriend, **Sarah Fernandes** (owner of Ateliê Nós do Mar). The recording manual is a separate PDF outside this repo; its last page links to the site.
 
 ## Sarah (told by Rafa, 12/12/2026)
 - Sarah Fernandes, 27. Started with macramê; over the last years she has been diving, little by little, into crochet and found herself in bags, exploring colors, textures and cuts. This is the story for the "about" section (macramê → crochet → bags).
@@ -25,7 +25,6 @@ Gift from Rafa to his girlfriend, **Sarah Fernandes** (owner of Ateliê Nós do 
 - **FR-02** Pieces come from a single data file (name, photo(s), optional video, colors, short text). Adding a piece = adding an entry + dropping the image in a folder.
 - **FR-03** Main call to action: "Encomende pela DM" linking to `https://ig.me/m/atelienosdomar` (open DM) plus a link to the profile. No cart, no payments.
 - **FR-04** Gallery supports photos and short vertical videos (Reels made with the new kit), lazy-loaded.
-- **FR-05** Optional later: a hidden route for the recording manual v2 (see spec 001).
 
 ## Non-functional (NFR)
 - **NFR-01** "Designer" quality in the handmade neo-brutalist direction above: heavy grotesque type, outlines and hard shadows, handwritten accents, warm white background, moss/brown/dark orange palette, a hand-drawn "thread" line (SVG) that draws itself on scroll.
