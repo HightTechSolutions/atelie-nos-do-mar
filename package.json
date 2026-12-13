@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Site vitrine do Ateliê Nós do Mar e manual visual de gravação",
+  "description": "Site vitrine do Ateliê Nós do Mar",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
