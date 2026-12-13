@@ -11,11 +11,11 @@ It is a project in the HighTech workspace, not a harness plugin.
 
 ## Status (12/12/2026)
 - Repo: https://github.com/HightTechSolutions/atelie-nos-do-mar (private). Issues #1 to #8 on the org board.
-- Done: #1 skeleton (PR #9), logo concepts (PR #10), final logo (PR #12), one-page site with animations (#2).
+- Done: #1 skeleton (PR #9), logo concepts (PR #10), final logo (PR #12), one-page site with animations (#2, PR #14), real photos for 6 pieces, process and about (#5).
 - Look: handmade neo-brutalism in Sarah's colors (ADR 0001). Logo = moss starburst + her signature (`src/assets/brand/`, `Logo.astro`).
 - Raw photos/videos in `materiais/` (git-ignored, videos muted and renamed by content).
-- Next: #5 (curate photos into `src/assets/pieces/`), #4 (gallery/lightbox, web-friendly video transcodes from 8K HEVC).
-- Open questions for Rafa: cut a 2 s clip from `macrame-antigo-painel-pronto.mp4`?; prices on the site (default: no).
+- Next: #4 (gallery/lightbox, web-friendly video transcodes from 8K HEVC).
+- Open questions for Rafa: piece names "Vermelha" and "Caramelo" are provisional (ask Sarah); cut a 2 s clip from `macrame-antigo-painel-pronto.mp4`?; prices on the site (default: no).
 
 ## Stack
 - Astro (static output, zero JS by default, `astro:assets` image optimization, content via a data file)
