@@ -13,6 +13,7 @@ import { home } from '../data/home';
 import { pieces, sizeLabel } from '../data/pieces';
 import { pieceImage } from '../lib/media';
 import { lightboxPieces } from '../lib/gallery';
+import { SPECIAL_LABEL, SPECIAL_STAR } from '../lib/special';
 import PieceLightbox from '../components/PieceLightbox';
 
 const { nav, hero, marquee, process, about, order } = home;
@@ -102,6 +103,12 @@ function mediaCount(photos: number, video: boolean) {
             const count = mediaCount(piece.photos.length, Boolean(piece.video));
             return (
               <li class="piece card" style={`--tilt: ${tilts[i % tilts.length]}`} data-rise>
+                {piece.special && (
+                  <span class="special special--card">
+                    <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points={SPECIAL_STAR} /></svg>
+                    <span class="special__text">{SPECIAL_LABEL}</span>
+                  </span>
+                )}
                 {/* alt="" on purpose: the name and text right below describe the photo. */}
                 {hasMedia ? (
                   <button type="button" class="piece__media piece__open" data-open-piece={piece.slug} aria-haspopup="dialog" aria-label={`Ver ${piece.name}: ${count}`}>
@@ -464,6 +471,7 @@ function mediaCount(photos: number, video: boolean) {
     gap: clamp(1.75rem, 4vw, 2.5rem);
   }
   .piece {
+    position: relative;
     rotate: var(--tilt);
     display: flex;
     flex-direction: column;
