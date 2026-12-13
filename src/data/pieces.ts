@@ -22,6 +22,27 @@ export interface Piece {
   colors: string[];
   /** e.g. 'fio de malha', 'crochê'. */
   material: string;
+  /** Optional measurements in cm, shown as "25 × 18 cm · alça 110 cm". */
+  size?: PieceSize;
+  /** Optional: what fits inside, short ("celular, carteira e chaves"). */
+  fits?: string;
+}
+
+export interface PieceSize {
+  /** Width in cm. */
+  width: number;
+  /** Height in cm (without the strap). */
+  height: number;
+  /** Depth of the base in cm, when it has one. */
+  depth?: number;
+  /** Strap: a length ("110 cm") or a note ("regulável até 120 cm"). */
+  strap?: string;
+}
+
+/** "25 × 18 × 6 cm · alça 110 cm" */
+export function sizeLabel(size: PieceSize): string {
+  const dims = [size.width, size.height, size.depth].filter((n) => n != null).join(' × ');
+  return size.strap ? `${dims} cm · alça ${size.strap}` : `${dims} cm`;
 }
 
 // Her real pieces (originals she sent, curated from materiais/ in issue #5).
@@ -31,7 +52,7 @@ export const pieces: Piece[] = [
   {
     slug: 'flores',
     name: 'Alga',
-    text: 'Verde musgo com flores de crochê e um miolo laranja. Um jardim pra levar no ombro.',
+    text: 'Verde musgo com flores de crochê verdes e uma laranja. Um jardim pra levar no ombro.',
     photos: ['flores-1.jpg', 'flores-3.jpg'],
     colors: ['#5a6b35', '#d0611c'],
     material: 'fio de malha',
@@ -39,9 +60,9 @@ export const pieces: Piece[] = [
   {
     slug: 'marrom-charme',
     name: 'Castanha',
-    text: 'Marrom de terra, trama fechada e alças de tiras soltas. Vai com tudo, todo dia.',
-    photos: ['marrom-charme-1.jpg', 'marrom-charme-2.jpg'],
-    colors: ['#4a2e1f', '#c8662a'],
+    text: 'Marrom de terra e trama fechada. A alça é totalmente regulável: no ombro, transversal ou curtinha.',
+    photos: ['marrom-charme-2.jpg', 'marrom-charme-3.jpg', 'marrom-charme-1.jpg'],
+    colors: ['#4a2e1f'],
     material: 'fio de malha',
   },
   {
@@ -56,15 +77,13 @@ export const pieces: Piece[] = [
     slug: 'preto-argola',
     name: 'Âncora',
     text: 'Preta, com argolas prateadas segurando a alça. Básica do jeito certo.',
-    photos: ['preto-argola-1.jpg', 'preto-argola-2.jpg', 'preto-argola-3.jpg'],
-    video: 'preto-argola.mp4',
-    poster: 'preto-argola-poster.jpg',
+    photos: ['preto-argola-2.jpg', 'preto-argola-4.jpg'],
     colors: ['#1b1713', '#9a9a9a'],
     material: 'fio de malha',
   },
   {
     slug: 'cereja',
-    name: 'Coral',
+    name: 'Cerejinha',
     text: 'Rosa cereja, alça fininha e franjinhas nas pontas.',
     photos: ['cereja-1.jpg', 'cereja-2.jpg'],
     colors: ['#d81b4f', '#9a9a9a'],
@@ -74,8 +93,34 @@ export const pieces: Piece[] = [
     slug: 'tangerina',
     name: 'Pôr do Sol',
     text: 'Laranja quentinho, alça trançada. Uma das primeiras, e ainda das favoritas.',
-    photos: ['tangerina-1.jpg'],
+    photos: ['tangerina-2.jpg', 'tangerina-3.jpg', 'tangerina-4.jpg'],
     colors: ['#c8692c', '#d0611c'],
+    material: 'fio de malha',
+  },
+  // New pieces from 13/12 (WhatsApp photos, before the studio background treatment).
+  {
+    slug: 'mangue',
+    name: 'Mangue', // nome provisório (Maré fica para a azul que ela planeja)
+    text: 'Verde e bege mesclados, nas cores do mangue. Transversal, pra levar o essencial de mãos livres.',
+    photos: ['mangue-1.jpg', 'mangue-2.jpg', 'mangue-3.jpg', 'mangue-4.jpg'],
+    colors: ['#5a6b35', '#d8cbb3'],
+    material: 'fio de malha',
+  },
+  {
+    slug: 'vela',
+    name: 'Vela', // nome provisório
+    text: 'Preta, com o recorte em V de uma vela ao vento e argolas prateadas na alça.',
+    photos: ['vela-1.jpg', 'vela-2.jpg', 'vela-3.jpg'],
+    // Videos are off the site for now (Rafa, 13/12). The V-cut video is public/videos/preto-argola.mp4.
+    colors: ['#1b1713', '#9a9a9a'],
+    material: 'fio de malha',
+  },
+  {
+    slug: 'corrente',
+    name: 'Corrente', // nome provisório
+    text: 'Preta, com alça larga de crochê costurada de argolas prateadas, feito os elos de uma corrente.',
+    photos: ['corrente-1.jpg', 'corrente-3.jpg', 'corrente-4.jpg'],
+    colors: ['#1b1713', '#c0c0c0'],
     material: 'fio de malha',
   },
 ];

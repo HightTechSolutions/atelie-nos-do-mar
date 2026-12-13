@@ -12,3 +12,6 @@ dist/
 
 # Raw photos/videos from Rafa (large, personal): curated copies go to src/assets/pieces/
 materiais/
+
+# local Python venv for photo background treatment (rembg)
+.venv-photo/

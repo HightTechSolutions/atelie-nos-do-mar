@@ -11,10 +11,11 @@ It is a project in the HighTech workspace, not a harness plugin.
 
 ## Status (12/12/2026)
 - Live: https://highttechsolutions.github.io/atelie-nos-do-mar/ (GitHub Pages, deploy on every push to `main`). Repo is public (Pages needs it on the Free plan). Issues #1 to #8 on the org board.
-- Done: #1 skeleton (PR #9), logo concepts (PR #10), final logo (PR #12), one-page site with animations (#2, PR #14), real photos for 6 pieces, process and about (#5, PR #16), sea-themed piece names approved by Rafa: Alga, Castanha, Moranguete, Âncora, Coral, Pôr do Sol (PRs #18, #19; slugs keep the old names). "About" copy approved.
+- Done: #1 skeleton (PR #9), logo concepts (PR #10), final logo (PR #12), one-page site with animations (#2, PR #14), real photos for 6 pieces, process and about (#5, PR #16), sea-themed piece names approved by Rafa: Alga, Castanha, Moranguete, Âncora, Cerejinha (was Coral, 13/12), Pôr do Sol (PRs #18, #19; slugs keep the old names). Now 9 pieces with Mangue, Vela, Corrente (PR #31). "About" copy approved.
 - Look: handmade neo-brutalism in Sarah's colors (ADR 0001). Logo = moss starburst + her signature (`src/assets/brand/`, `Logo.astro`).
 - Raw photos/videos in `materiais/` (git-ignored, videos muted and renamed by content).
 - Done: #4 gallery with lightbox, swipe and video (PR #17, follow-ups #20), #6 performance/a11y/sharing (PR #22, Lighthouse mobile 95/100/100/100), #7 GitHub Pages (PR #21). Sent to Sarah for feedback (12/12). Next: her feedback; #8 (domain) and Cloudflare later.
+- 13/12: 9 pieces (new: Mangue, Vela, Corrente, names provisional), studio-beige photo treatment (#29, tool in `materiais/tratadas/_tool/treat2.py`, run alone: 8 GB machine), size guide popover, process detail photo. Pending: Sarah's photo review, real measures, "preço especial" tag, metal tag (#30).
 - Open questions for Rafa: cut a 2 s clip from `macrame-antigo-painel-pronto.mp4`?; prices on the site (default: no).
 
 ## Stack
@@ -45,7 +46,7 @@ Must work on Windows, macOS and Linux (team rule).
 ## Code map
 - Copy and links (DM, Instagram): `src/data/site.ts`; home page sections (hero, process, about, order): `src/data/home.ts`
 - Home animations (Lenis, SplitText, DrawSVG thread, reveals via `data-*` hooks): `src/scripts/home.ts`; thread divider: `src/components/Thread.astro`
-- Pieces: `src/data/pieces.ts` + photos in `src/assets/pieces/` (referenced by file name; no photo = illustrated placeholder)
+- Pieces: `src/data/pieces.ts` + photos in `src/assets/pieces/` (referenced by file name; no photo = illustrated placeholder); optional `size` (cm) and `fits` show on the card and lightbox (no size = "Medidas: —"; real measures pending from Sarah); the measures link opens the size guide popover (`#guia-medidas`, copy in `home.pieces.sizeGuide`); videos are off the site for now (13/12)
 - Gallery lightbox (#4): React island `src/components/PieceLightbox.tsx` wrapping the static grid; slides (AVIF/WebP srcsets, video) built at build time in `src/lib/gallery.ts`
 - Videos: `npm run video -- <raw.mp4> <slug>` makes `public/videos/<slug>.mp4` (720x1280 H.264, no audio) + poster in `src/assets/pieces/`; ffmpeg comes from the `ffmpeg-static` dev dependency
 - Brand tokens (colors, fonts, spacing): `src/styles/global.css`

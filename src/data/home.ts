@@ -3,7 +3,7 @@
 // Photos: curated copies of her originals in src/assets/home/.
 // Pieces live in pieces.ts.
 import praia from '../assets/home/praia.jpg';
-import pontoClose from '../assets/home/ponto-close.jpg';
+import pontoClose from '../assets/home/sarah-detalhe.jpg';
 import emProducao from '../assets/home/em-producao.jpg';
 import mesa from '../assets/home/mesa.jpg';
 import sarah from '../assets/home/sarah.jpg';
@@ -33,6 +33,15 @@ export const home = {
     eyebrow: 'do ateliê',
     title: 'As peças',
     note: 'gostou de uma? faço na sua cor',
+    sizeGuide: {
+      title: 'Como escolher o tamanho',
+      items: [
+        { label: 'Pro dia a dia leve', text: 'celular, cartões e chaves: as menores dão conta' },
+        { label: 'Com garrafinha', text: 'uma de 500 ml em pé pede 18 cm de altura ou mais' },
+        { label: 'Com carteira', text: 'carteira de bolso cabe a partir de uns 22 cm de largura' },
+      ],
+      cta: 'Ficou na dúvida? Me chama na DM que eu mando as medidas certinhas.',
+    },
   },
 
   process: {
@@ -41,7 +50,7 @@ export const home = {
     steps: [
       { title: 'Escolher as cores', text: 'A gente conversa e separa os fios: musgo, marrom, o que combinar com você.', photo: mesa, alt: 'Mesa de trabalho com fios, agulhas de crochê coloridas e contas de madeira' },
       { title: 'Nó por nó', text: 'Agulha, fio e paciência. Uma bolsa leva alguns dias de trama.', photo: emProducao, alt: 'Bolsa preta de crochê ainda em produção' },
-      { title: 'No detalhe', text: 'Ponto firme, acabamento caprichado e alça que aguenta o dia a dia.', photo: pontoClose, alt: 'Close nos pontos do crochê' },
+      { title: 'No detalhe', text: 'Ponto firme, acabamento caprichado e alça que aguenta o dia a dia.', photo: pontoClose, alt: 'Sarah na poltrona dando os últimos pontos numa bolsa de crochê' },
     ],
   },
 
