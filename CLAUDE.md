@@ -11,7 +11,7 @@ It is a project in the HighTech workspace, not a harness plugin.
 
 ## Status (12/12/2026)
 - Live: https://highttechsolutions.github.io/atelie-nos-do-mar/ (GitHub Pages, deploy on every push to `main`). Repo is public (Pages needs it on the Free plan). Issues #1 to #8 on the org board.
-- Done: #1 skeleton (PR #9), logo concepts (PR #10), final logo (PR #12), one-page site with animations (#2, PR #14), real photos for 6 pieces, process and about (#5, PR #16), sea-themed piece names approved by Rafa: Alga, Castanha, Moranguete, Âncora, Coral, Pôr do Sol (PRs #18, #19; slugs keep the old names). "About" copy approved.
+- Done: #1 skeleton (PR #9), logo concepts (PR #10), final logo (PR #12), one-page site with animations (#2, PR #14), real photos for 6 pieces, process and about (#5, PR #16), sea-themed piece names approved by Rafa: Alga, Castanha, Moranguete, Âncora, Cerejinha (was Coral, 13/12), Pôr do Sol (PRs #18, #19; slugs keep the old names). Now 9 pieces with Mangue, Vela, Corrente (PR #31). "About" copy approved.
 - Look: handmade neo-brutalism in Sarah's colors (ADR 0001). Logo = moss starburst + her signature (`src/assets/brand/`, `Logo.astro`).
 - Raw photos/videos in `materiais/` (git-ignored, videos muted and renamed by content).
 - Done: #4 gallery with lightbox, swipe and video (PR #17, follow-ups #20), #6 performance/a11y/sharing (PR #22, Lighthouse mobile 95/100/100/100), #7 GitHub Pages (PR #21). Sent to Sarah for feedback (12/12). Next: her feedback; #8 (domain) and Cloudflare later.

@@ -119,7 +119,7 @@ export const pieces: Piece[] = [
     slug: 'corrente',
     name: 'Corrente', // nome provisório
     text: 'Preta, com alça larga de crochê costurada de argolas prateadas, feito os elos de uma corrente.',
-    photos: ['corrente-1.jpg', 'corrente-2.jpg', 'corrente-3.jpg', 'corrente-4.jpg'],
+    photos: ['corrente-1.jpg', 'corrente-3.jpg', 'corrente-4.jpg'],
     colors: ['#1b1713', '#c0c0c0'],
     material: 'fio de malha',
   },
