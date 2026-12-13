@@ -117,7 +117,8 @@ export default function PieceLightbox({ pieces, children }: Props) {
   }
 
   function onPointerDown(e: PointerEvent) {
-    if (e.pointerType !== 'mouse') swipeX.current = e.clientX;
+    // Dragging the video's native scrubber is not a swipe.
+    if (e.pointerType !== 'mouse' && (e.target as HTMLElement).tagName !== 'VIDEO') swipeX.current = e.clientX;
   }
   function onPointerUp(e: PointerEvent) {
     if (swipeX.current === null) return;
