@@ -95,7 +95,9 @@ function mediaCount(photos: number, video: boolean) {
       <ul class="pieces">
         {
           pieces.map((piece, i) => {
-            const cover = piece.photos[0] && pieceImage(piece.photos[0]);
+            // Video-only piece: its poster is the cover.
+            const coverName = piece.photos[0] ?? piece.poster;
+            const cover = coverName && pieceImage(coverName);
             const hasMedia = gallery.some((g) => g.slug === piece.slug);
             const count = mediaCount(piece.photos.length, Boolean(piece.video));
             return (
