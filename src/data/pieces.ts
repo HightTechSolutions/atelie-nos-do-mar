@@ -67,7 +67,7 @@ export const pieces: Piece[] = [
     name: 'Coral',
     text: 'Rosa cereja, alça fininha e franjinhas nas pontas.',
     photos: ['cereja-1.jpg', 'cereja-2.jpg'],
-    colors: ['#d81b4f', '#ef6f93'],
+    colors: ['#d81b4f', '#9a9a9a'],
     material: 'fio de malha',
   },
   {
