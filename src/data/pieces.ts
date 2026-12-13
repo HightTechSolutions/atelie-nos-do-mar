@@ -20,11 +20,12 @@ export interface Piece {
 }
 
 // Her real pieces (originals she sent, curated from materiais/ in issue #5).
-// Names come from how she calls them; "Cereja" and "Tangerina" named by Rafa (12/12).
+// Names approved by Rafa and Sarah (12/12), sea themed; only Moranguete is hers
+// from the start. Slugs and file names keep the old working names on purpose.
 export const pieces: Piece[] = [
   {
     slug: 'flores',
-    name: 'Flores',
+    name: 'Alga',
     text: 'Verde musgo com flores de crochê e um miolo laranja. Um jardim pra levar no ombro.',
     photos: ['flores-1.jpg', 'flores-3.jpg'],
     colors: ['#5a6b35', '#d0611c'],
@@ -32,7 +33,7 @@ export const pieces: Piece[] = [
   },
   {
     slug: 'marrom-charme',
-    name: 'Marrom Charme',
+    name: 'Castanha',
     text: 'Marrom de terra, trama fechada e alças de tiras soltas. Vai com tudo, todo dia.',
     photos: ['marrom-charme-1.jpg', 'marrom-charme-2.jpg'],
     colors: ['#4a2e1f', '#c8662a'],
@@ -48,7 +49,7 @@ export const pieces: Piece[] = [
   },
   {
     slug: 'preto-argola',
-    name: 'Preto com Argola',
+    name: 'Âncora',
     text: 'Preta, com argolas prateadas segurando a alça. Básica do jeito certo.',
     photos: ['preto-argola-1.jpg', 'preto-argola-2.jpg', 'preto-argola-3.jpg'],
     colors: ['#1b1713', '#9a9a9a'],
@@ -56,7 +57,7 @@ export const pieces: Piece[] = [
   },
   {
     slug: 'cereja',
-    name: 'Cereja',
+    name: 'Coral',
     text: 'Rosa cereja, alça fininha e franjinhas nas pontas.',
     photos: ['cereja-1.jpg', 'cereja-2.jpg'],
     colors: ['#d81b4f', '#ef6f93'],
@@ -64,7 +65,7 @@ export const pieces: Piece[] = [
   },
   {
     slug: 'tangerina',
-    name: 'Tangerina',
+    name: 'Pôr do Sol',
     text: 'Laranja quentinho, alça trançada. Uma das primeiras, e ainda das favoritas.',
     photos: ['tangerina-1.jpg'],
     colors: ['#c8692c', '#d0611c'],
