@@ -50,6 +50,7 @@ Must work on Windows, macOS and Linux (team rule).
 - Videos: `npm run video -- <raw.mp4> <slug>` makes `public/videos/<slug>.mp4` (720x1280 H.264, no audio) + poster in `src/assets/pieces/`; ffmpeg comes from the `ffmpeg-static` dev dependency
 - Brand tokens (colors, fonts, spacing): `src/styles/global.css`
 - Layout/head/meta: `src/layouts/Base.astro` (`noindex` prop for hidden pages)
+- Share image + iOS icon: `scripts/og/card.html` → `npm run og` → `public/og.jpg`, `public/apple-touch-icon.png`
 
 ## Where things are
 Root holds only `README.md` and this file; documentation lives in `docs/`.

@@ -9,4 +9,8 @@ export default defineConfig({
   site: 'https://highttechsolutions.github.io',
   base: '/atelie-nos-do-mar',
   integrations: [react()],
+  build: {
+    // One page with ~24 KB of CSS: inlining it removes the render-blocking request.
+    inlineStylesheets: 'always',
+  },
 });
