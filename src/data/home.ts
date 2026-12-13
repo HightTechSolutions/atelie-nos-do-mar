@@ -1,12 +1,12 @@
 // Copy and photos of the one-page site (/). Edit here, not in the page.
 // Written in Sarah's voice (first person), warm and short.
-// Photos: curated copies in src/assets/home/;
-// issue #5 swaps them for the final picks. Pieces live in pieces.ts.
+// Photos: curated copies of her originals in src/assets/home/.
+// Pieces live in pieces.ts.
 import praia from '../assets/home/praia.jpg';
 import pontoClose from '../assets/home/ponto-close.jpg';
 import emProducao from '../assets/home/em-producao.jpg';
-import marromCharme from '../assets/home/marrom-charme.jpg';
-import macrame from '../assets/home/macrame.jpg';
+import mesa from '../assets/home/mesa.jpg';
+import sarah from '../assets/home/sarah.jpg';
 
 export const home = {
   nav: [
@@ -39,7 +39,7 @@ export const home = {
     eyebrow: 'como nasce',
     title: 'O processo',
     steps: [
-      { title: 'Escolher as cores', text: 'A gente conversa e separa os fios: musgo, marrom, o que combinar com você.', photo: marromCharme, alt: 'Bolsa marrom de fio de malha com alça trançada' },
+      { title: 'Escolher as cores', text: 'A gente conversa e separa os fios: musgo, marrom, o que combinar com você.', photo: mesa, alt: 'Mesa de trabalho com fios, agulhas de crochê coloridas e contas de madeira' },
       { title: 'Nó por nó', text: 'Agulha, fio e paciência. Uma bolsa leva alguns dias de trama.', photo: emProducao, alt: 'Bolsa preta de crochê ainda em produção' },
       { title: 'No detalhe', text: 'Ponto firme, acabamento caprichado e alça que aguenta o dia a dia.', photo: pontoClose, alt: 'Close nos pontos do crochê' },
     ],
@@ -53,9 +53,9 @@ export const home = {
       'Hoje eu brinco com cores, texturas e recortes, sempre com o mar por perto. O nome diz tudo: nós, de nó, e nós, de a gente.',
     ],
     path: ['macramê', 'crochê', 'bolsas'],
-    photo: macrame,
-    photoAlt: 'Painel de macramê feito por ela',
-    caption: 'onde tudo começou',
+    photo: sarah,
+    photoAlt: 'Sarah segurando uma bolsa verde de crochê na frente do rosto',
+    caption: 'eu e uma das primeiras',
   },
 
   order: {

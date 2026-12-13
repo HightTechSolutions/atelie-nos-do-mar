@@ -86,9 +86,10 @@ const tilts = ['-1.5deg', '1.2deg', '-0.8deg', '1.6deg'];
             const cover = piece.photos[0] && pieceImage(piece.photos[0]);
             return (
               <li class="piece card" style={`--tilt: ${tilts[i % tilts.length]}`} data-rise>
+                {/* alt="" on purpose: the name and text right below describe the photo. */}
                 <div class="piece__media">
                   {cover ? (
-                    <Image src={cover} alt={piece.name} widths={[400, 800, 1200]} sizes="(min-width: 72rem) 17rem, (min-width: 34rem) 45vw, 90vw" />
+                    <Image src={cover} alt="" widths={[400, 800, 1200]} sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 90vw" />
                   ) : (
                     <PiecePlaceholder colors={piece.colors} label={piece.name} id={piece.slug} />
                   )}
@@ -420,7 +421,7 @@ const tilts = ['-1.5deg', '1.2deg', '-0.8deg', '1.6deg'];
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
     gap: clamp(1.75rem, 4vw, 2.5rem);
   }
   .piece {
@@ -537,7 +538,7 @@ const tilts = ['-1.5deg', '1.2deg', '-0.8deg', '1.6deg'];
     rotate: -2deg;
   }
   .about__photo .card {
-    aspect-ratio: 1;
+    aspect-ratio: 3 / 4;
     border-radius: 50% 50% var(--radius) var(--radius);
   }
   .about__photo .note {
