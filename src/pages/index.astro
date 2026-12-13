@@ -1,79 +1,646 @@
 ---
+// One-page site (issue #2): hero, pieces, process, about, how to order.
+// Copy in src/data/home.ts and site.ts; pieces in src/data/pieces.ts.
+// Animations in src/scripts/home.ts. Without JS or with reduced motion the
+// page is complete and static.
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
+import Thread from '../components/Thread.astro';
 import PiecePlaceholder from '../components/PiecePlaceholder.astro';
 import { site } from '../data/site';
+import { home } from '../data/home';
 import { pieces } from '../data/pieces';
 import { pieceImage } from '../lib/media';
-// Skeleton page (issue #1). The full one-page layout comes in issue #2.
+
+const { nav, hero, marquee, process, about, order } = home;
+const tilts = ['-1.5deg', '1.2deg', '-0.8deg', '1.6deg'];
 ---
 
 <Base>
-  <main class="wrap">
-    <header class="top">
-      <Logo size={88} decorative />
-      <h1>{site.name}</h1>
-      <p class="hand tagline">{site.tagline}</p>
-      <a class="btn" href={site.dmUrl} target="_blank" rel="noopener">Encomende pela DM</a>
-    </header>
+  <!-- Before the first paint: hide the hero pieces that animate in, only when
+       motion is allowed. home.ts unhides them; a timeout covers a failed load. -->
+  <script is:inline>
+    if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      document.documentElement.classList.add('motion-pending');
+      setTimeout(() => document.documentElement.classList.remove('motion-pending'), 3000);
+    }
+  </script>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-    <ul class="grid">
-      {
-        pieces.map((piece) => {
-          const cover = piece.photos[0] && pieceImage(piece.photos[0]);
-          return (
-            <li>
-              <div class="media card">
-                {cover ? (
-                  <Image src={cover} alt="" widths={[400, 800, 1200]} sizes="(min-width: 72rem) 17rem, (min-width: 34rem) 50vw, 100vw" />
-                ) : (
-                  <PiecePlaceholder colors={piece.colors} label={piece.name} id={piece.slug} />
-                )}
+  <header class="bar">
+    <div class="wrap bar__in">
+      <a href="#topo" class="bar__logo" aria-label={`${site.name}, voltar ao topo`}>
+        <Logo size={52} horizontal decorative />
+      </a>
+      <nav aria-label="Seções">
+        <ul class="bar__nav">
+          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <a class="btn bar__cta" href={site.dmUrl} target="_blank" rel="noopener">DM</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- Hero -->
+    <section id="topo" class="hero wrap" aria-labelledby="hero-h">
+      <div class="hero__text">
+        <p class="eyebrow" data-reveal>{hero.eyebrow}</p>
+        <h1 id="hero-h" data-split>{hero.heading}</h1>
+        <p class="hero__lead" data-reveal>{hero.text}</p>
+        <div class="actions" data-reveal>
+          <a class="btn" href={site.dmUrl} target="_blank" rel="noopener">{order.cta}</a>
+          <a class="btn btn--ghost" href={hero.secondary.href}>{hero.secondary.label}</a>
+        </div>
+      </div>
+      <figure class="hero__photo" data-hero-photo>
+        <div class="card">
+          <Image src={hero.photo} alt={hero.photoAlt} widths={[480, 800, 1200]} sizes="(min-width: 56rem) 40vw, 90vw" loading="eager" fetchpriority="high" />
+        </div>
+        <span class="sticker" data-pop>{hero.sticker}</span>
+        <figcaption class="hand note">{hero.note} ↓</figcaption>
+      </figure>
+    </section>
+
+    <div class="marquee-clip"><div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        {[0, 1].map(() => (
+          <span class="marquee__group">
+            {marquee.map((word) => <span>{word}<b>✶</b></span>)}
+          </span>
+        ))}
+      </div>
+    </div></div>
+
+    <!-- Pieces -->
+    <section id="pecas" class="section wrap" aria-labelledby="pecas-h">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>{home.pieces.eyebrow}</p>
+        <h2 id="pecas-h" data-split>{home.pieces.title}</h2>
+        <p class="hand aside" data-reveal>{home.pieces.note}</p>
+      </header>
+      <ul class="pieces">
+        {
+          pieces.map((piece, i) => {
+            const cover = piece.photos[0] && pieceImage(piece.photos[0]);
+            return (
+              <li class="piece card" style={`--tilt: ${tilts[i % tilts.length]}`} data-rise>
+                <div class="piece__media">
+                  {cover ? (
+                    <Image src={cover} alt={piece.name} widths={[400, 800, 1200]} sizes="(min-width: 72rem) 17rem, (min-width: 34rem) 45vw, 90vw" />
+                  ) : (
+                    <PiecePlaceholder colors={piece.colors} label={piece.name} id={piece.slug} />
+                  )}
+                </div>
+                <div class="piece__body">
+                  <h3>{piece.name}</h3>
+                  <p>{piece.text}</p>
+                  <div class="piece__meta">
+                    <span class="pill">{piece.material}</span>
+                    <span class="dots" role="img" aria-label={`${piece.colors.length} cores`}>
+                      {piece.colors.map((c) => <i style={`background:${c}`} />)}
+                    </span>
+                  </div>
+                </div>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    <div class="wrap"><Thread color="var(--moss)" /></div>
+
+    <!-- Process -->
+    <section id="processo" class="section wrap" aria-labelledby="processo-h">
+      <header class="section__head">
+        <p class="eyebrow" data-reveal>{process.eyebrow}</p>
+        <h2 id="processo-h" data-split>{process.title}</h2>
+      </header>
+      <ol class="steps">
+        {
+          process.steps.map((step, i) => (
+            <li class="step card" data-rise>
+              <div class="step__media">
+                <Image src={step.photo} alt={step.alt} widths={[400, 800]} sizes="(min-width: 56rem) 24rem, 90vw" />
               </div>
-              <h2>{piece.name}</h2>
+              <div class="step__body">
+                <span class="step__n" aria-hidden="true">{i + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
             </li>
-          );
-        })
-      }
-    </ul>
+          ))
+        }
+      </ol>
+    </section>
+
+    <div class="wrap"><Thread flip /></div>
+
+    <!-- About -->
+    <section id="sobre" class="section wrap about" aria-labelledby="sobre-h">
+      <figure class="about__photo" data-rise>
+        <div class="card">
+          <Image src={about.photo} alt={about.photoAlt} widths={[480, 800, 1200]} sizes="(min-width: 56rem) 34vw, 90vw" />
+        </div>
+        <figcaption class="hand note">{about.caption}</figcaption>
+      </figure>
+      <div class="about__text">
+        <p class="eyebrow" data-reveal>{about.eyebrow}</p>
+        <h2 id="sobre-h" data-split>{about.title}</h2>
+        {about.paragraphs.map((p) => <p data-reveal>{p}</p>)}
+        <ol class="path" aria-label="O caminho até aqui" data-reveal>
+          {about.path.map((step) => <li class="pill">{step}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <div class="wrap"><Thread color="var(--orange)" /></div>
+
+    <!-- How to order -->
+    <section id="encomendas" class="section wrap" aria-labelledby="encomendas-h">
+      <div class="order card" data-rise>
+        <div class="order__logo" aria-hidden="true" data-spin><Logo size={140} decorative /></div>
+        <p class="eyebrow">{order.eyebrow}</p>
+        <h2 id="encomendas-h" data-split>{order.title}</h2>
+        <ol class="order__steps">
+          {order.steps.map((step) => <li>{step}</li>)}
+        </ol>
+        <div class="actions">
+          <a class="btn" href={site.dmUrl} target="_blank" rel="noopener">{order.cta}</a>
+          <a class="btn btn--ghost" href={site.instagramUrl} target="_blank" rel="noopener">{order.profile}</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="foot wrap">
+    <Logo size={44} horizontal decorative />
+    <a href={site.instagramUrl} target="_blank" rel="noopener">@{site.instagram}</a>
+    <p class="hand">{home.footer}</p>
+  </footer>
 </Base>
 
+<script>
+  import '../scripts/home';
+</script>
+
 <style>
-  .top {
-    display: grid;
-    justify-items: center;
-    gap: 1rem;
-    padding-block: var(--section) 3rem;
-    text-align: center;
+  :global(.motion-pending) #hero-h,
+  :global(.motion-pending) [data-hero-photo],
+  :global(.motion-pending) [data-pop] {
+    visibility: hidden;
   }
-  h1 {
-    font-size: clamp(2.75rem, 10vw, 7rem);
+
+  /* ---------- skip link + header ---------- */
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 20;
+    padding: 0.6rem 1rem;
+    background: var(--paper);
+    border: var(--stroke);
+    border-radius: 999px;
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: var(--stroke);
+  }
+  .bar__in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.6rem;
+  }
+  .bar__logo {
+    text-decoration: none;
+  }
+  .bar__logo :global(.name) {
+    display: none;
+  }
+  .bar__nav {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 1.75rem;
+    font-weight: 700;
+  }
+  .bar__nav a {
+    text-decoration: none;
+  }
+  .bar__nav a:hover {
+    text-decoration: underline wavy var(--orange) 2px;
+    text-underline-offset: 6px;
+  }
+  .bar__cta {
+    padding: 0.55em 1.2em;
+  }
+  @media (min-width: 30rem) {
+    .bar__logo :global(.name) {
+      display: grid;
+    }
+  }
+  @media (min-width: 56rem) {
+    .bar__nav {
+      display: flex;
+    }
+  }
+
+  /* ---------- shared ---------- */
+  .section {
+    padding-block: clamp(2rem, 6vw, 4rem);
+    scroll-margin-top: 5rem;
+  }
+  .section__head {
+    position: relative;
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
+  }
+  h2 {
+    font-size: clamp(2.6rem, 9vw, 5.5rem);
+    text-transform: uppercase;
+    margin-top: 0.4rem;
+  }
+  h3 {
+    font-size: 1.45rem;
     text-transform: uppercase;
   }
-  .tagline {
-    font-size: 1.75rem;
+  .aside {
+    font-size: 1.6rem;
+    color: var(--brown);
+    margin-top: 0.75rem;
+    transform: rotate(-2deg);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+  .pill {
+    display: inline-block;
+    padding: 0.2em 0.9em;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper-deep);
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .note {
+    font-size: 1.6rem;
     color: var(--brown);
   }
-  .grid {
-    list-style: none;
-    margin: 0 0 var(--section);
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-    gap: var(--space);
-  }
-  .media {
-    aspect-ratio: 3 / 4;
-  }
-  .media :global(img) {
+  .card :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-  h2 {
+
+  /* ---------- hero ---------- */
+  .hero {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 4rem);
+    padding-block: clamp(2.5rem, 8vw, 6rem) clamp(3rem, 8vw, 5rem);
+    align-items: center;
+  }
+  .hero__text {
+    display: grid;
+    gap: 1.25rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 10.5vw, 5.6rem);
+    text-transform: uppercase;
+  }
+  .hero__lead {
+    max-width: 32rem;
+    font-size: 1.15em;
+    color: var(--ink-soft);
+  }
+  .hero__photo {
+    position: relative;
+    margin: 0 auto;
+    width: min(100%, 26rem);
+    rotate: 2deg;
+  }
+  .hero__photo .card {
+    aspect-ratio: 3 / 4;
+    box-shadow: var(--shadow-lg);
+  }
+  .sticker {
+    position: absolute;
+    top: -1.4rem;
+    left: -0.8rem;
+    display: grid;
+    place-items: center;
+    width: 8.5rem;
+    aspect-ratio: 1;
+    padding: 1.6rem;
+    background: var(--moss);
+    color: var(--paper);
+    border: var(--stroke);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    line-height: 1.05;
+    text-align: center;
+    text-transform: uppercase;
+    clip-path: polygon(50% 0%, 61% 13%, 77% 6%, 79% 22%, 95% 25%, 88% 40%, 100% 50%, 88% 60%, 95% 75%, 79% 78%, 77% 94%, 61% 87%, 50% 100%, 39% 87%, 23% 94%, 21% 78%, 5% 75%, 12% 60%, 0% 50%, 12% 40%, 5% 25%, 21% 22%, 23% 6%, 39% 13%);
+    rotate: -12deg;
+  }
+  .hero__photo .note {
+    position: absolute;
+    right: -0.5rem;
+    bottom: -2.6rem;
+    rotate: -4deg;
+  }
+  @media (min-width: 56rem) {
+    .hero {
+      grid-template-columns: 1.25fr 1fr;
+      min-height: calc(100svh - 5rem);
+    }
+  }
+
+  /* ---------- marquee ---------- */
+  .marquee-clip {
+    overflow-x: clip;
+    padding-block: 1rem;
+  }
+  .marquee {
+    overflow: hidden;
+    background: var(--moss);
+    color: var(--paper);
+    border-block: var(--stroke);
+    rotate: -1.5deg;
+    margin: 2rem -1rem;
+  }
+  .marquee__track {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+  }
+  .marquee__group {
+    display: flex;
+  }
+  .marquee__group span {
+    display: inline-flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.8rem 0 0.8rem 1.25rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.1rem, 3vw, 1.6rem);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .marquee b {
+    color: var(--orange-logo);
+    font-weight: 400;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      animation: none;
+    }
+  }
+
+  /* ---------- pieces ---------- */
+  .pieces {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .piece {
+    rotate: var(--tilt);
+    display: flex;
+    flex-direction: column;
+    transition: rotate 0.3s var(--ease), translate 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  }
+  .piece:hover {
+    rotate: 0deg;
+    translate: -3px -3px;
+    box-shadow: var(--shadow-lg);
+  }
+  .piece__media {
+    aspect-ratio: 3 / 4;
+    border-bottom: var(--stroke);
+  }
+  .piece__body {
+    display: grid;
+    gap: 0.6rem;
+    padding: 1.1rem 1.2rem 1.3rem;
+    flex: 1;
+    align-content: start;
+  }
+  .piece__body p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  .piece__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 0.3rem;
+  }
+  .dots {
+    display: flex;
+  }
+  .dots i {
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    margin-left: -0.35rem;
+  }
+
+  /* ---------- process ---------- */
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .step {
+    display: grid;
+  }
+  .step__media {
+    aspect-ratio: 4 / 3;
+    border-bottom: var(--stroke);
+  }
+  .step__body {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    padding: 1.4rem 1.3rem 1.5rem;
+  }
+  .step__body p {
+    color: var(--ink-soft);
+  }
+  .step__n {
+    position: absolute;
+    top: -1.9rem;
+    right: 1.2rem;
+    display: grid;
+    place-items: center;
+    width: 3.4rem;
+    aspect-ratio: 1;
+    border: var(--stroke);
+    border-radius: 50%;
+    background: var(--orange);
+    font-family: var(--font-display);
     font-size: 1.5rem;
-    margin-top: 0.75rem;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .step:nth-child(2) {
+    background: var(--paper-deep);
+  }
+  .step:nth-child(2) .step__n {
+    background: var(--moss);
+    color: var(--paper);
+  }
+  @media (min-width: 56rem) {
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .step:nth-child(2) {
+      translate: 0 2.5rem;
+    }
+    .step__media {
+      aspect-ratio: 3 / 4;
+    }
+  }
+
+  /* ---------- about ---------- */
+  .about {
+    display: grid;
+    gap: clamp(3rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .about__photo {
+    position: relative;
+    margin: 0 auto;
+    width: min(100%, 26rem);
+    rotate: -2deg;
+  }
+  .about__photo .card {
+    aspect-ratio: 1;
+    border-radius: 50% 50% var(--radius) var(--radius);
+  }
+  .about__photo .note {
+    position: absolute;
+    left: -0.5rem;
+    bottom: -2.4rem;
+    rotate: 3deg;
+  }
+  .about__text {
+    display: grid;
+    gap: 1.1rem;
+  }
+  .about__text > p:not(.eyebrow) {
+    max-width: 34rem;
+    font-size: 1.08em;
+  }
+  .path {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.6rem;
+  }
+  .path li {
+    position: relative;
+  }
+  .path li + li::before {
+    content: '→';
+    position: absolute;
+    left: -1.25rem;
+    color: var(--ink);
+  }
+  .path li:last-child {
+    background: var(--orange);
+  }
+  @media (min-width: 56rem) {
+    .about {
+      grid-template-columns: 1fr 1.15fr;
+    }
+  }
+
+  /* ---------- order ---------- */
+  .order {
+    position: relative;
+    overflow: visible;
+    display: grid;
+    gap: 1.2rem;
+    padding: clamp(2rem, 6vw, 4rem);
+    background: var(--moss);
+    color: var(--paper);
+    box-shadow: var(--shadow-lg);
+  }
+  .order .eyebrow {
+    color: color-mix(in srgb, var(--paper) 80%, var(--moss));
+  }
+  .order h2 {
+    max-width: 12ch;
+  }
+  .order__logo {
+    position: absolute;
+    top: -3.5rem;
+    right: -1rem;
+    width: 7rem;
+  }
+  .order__logo :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+  .order__steps {
+    margin: 0.5rem 0 1rem;
+    padding-left: 1.4rem;
+    display: grid;
+    gap: 0.5rem;
+    font-size: 1.1em;
+    max-width: 32rem;
+  }
+  .order__steps li::marker {
+    font-family: var(--font-display);
+    color: var(--orange-logo);
+  }
+  @media (min-width: 56rem) {
+    .order__logo {
+      width: 9rem;
+      top: -4rem;
+      right: 2.5rem;
+    }
+  }
+
+  /* ---------- footer ---------- */
+  .foot {
+    display: grid;
+    justify-items: center;
+    gap: 0.8rem;
+    padding-block: var(--section) 3rem;
+    text-align: center;
+  }
+  .foot a {
+    font-weight: 700;
+  }
+  .foot .hand {
+    font-size: 1.4rem;
+    color: var(--brown);
   }
 </style>
