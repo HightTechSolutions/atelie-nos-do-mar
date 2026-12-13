@@ -20,6 +20,8 @@ export interface LightboxPiece {
   /** "25 × 18 cm · alça 110 cm", when the piece has measurements. */
   size?: string;
   fits?: string;
+  /** "preço especial" seal (issue #33). */
+  special?: boolean;
   slides: Slide[];
 }
 
@@ -72,6 +74,7 @@ export async function lightboxPieces(pieces: readonly Piece[]): Promise<Lightbox
       material: piece.material,
       size: piece.size && sizeLabel(piece.size),
       fits: piece.fits,
+      special: piece.special,
       slides: [
         ...(await Promise.all(piece.photos.map(photo))),
         ...(piece.video ? [await video(piece)] : []),

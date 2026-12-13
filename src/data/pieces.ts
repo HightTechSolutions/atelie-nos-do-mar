@@ -12,7 +12,7 @@ export interface Piece {
   name: string;
   /** One or two short, warm lines. */
   text: string;
-  /** File names inside src/assets/pieces/. The first one is the cover. */
+  /** File names inside src/assets/pieces/. The first one is the cover; the last one is a close-up of the details (Rafa, 13/12). */
   photos: string[];
   /** Optional vertical video (9:16) inside public/videos/, made with `npm run video`. */
   video?: string;
@@ -26,6 +26,9 @@ export interface Piece {
   size?: PieceSize;
   /** Optional: what fits inside, short ("celular, carteira e chaves"). */
   fits?: string;
+  /** Optional: shows the orange "preço especial" seal on the card and in the lightbox.
+   *  For the simpler line; Sarah picks which bags (issue #33). No price on the site. */
+  special?: boolean;
 }
 
 export interface PieceSize {
@@ -53,7 +56,7 @@ export const pieces: Piece[] = [
     slug: 'flores',
     name: 'Alga',
     text: 'Verde musgo com flores de crochê verdes e uma laranja. Um jardim pra levar no ombro.',
-    photos: ['flores-1.jpg', 'flores-3.jpg'],
+    photos: ['flores-4.jpg', 'flores-1.jpg', 'flores-3.jpg', 'flores-6.jpg'],
     colors: ['#5a6b35', '#d0611c'],
     material: 'fio de malha',
   },
@@ -61,7 +64,7 @@ export const pieces: Piece[] = [
     slug: 'marrom-charme',
     name: 'Castanha',
     text: 'Marrom de terra e trama fechada. A alça é totalmente regulável: no ombro, transversal ou curtinha.',
-    photos: ['marrom-charme-2.jpg', 'marrom-charme-3.jpg', 'marrom-charme-1.jpg'],
+    photos: ['marrom-charme-2.jpg', 'marrom-charme-3.jpg', 'marrom-charme-1.jpg', 'marrom-charme-4.jpg'],
     colors: ['#4a2e1f'],
     material: 'fio de malha',
   },
@@ -102,7 +105,7 @@ export const pieces: Piece[] = [
     slug: 'mangue',
     name: 'Mangue', // nome provisório (Maré fica para a azul que ela planeja)
     text: 'Verde e bege mesclados, nas cores do mangue. Transversal, pra levar o essencial de mãos livres.',
-    photos: ['mangue-1.jpg', 'mangue-2.jpg', 'mangue-3.jpg', 'mangue-4.jpg'],
+    photos: ['mangue-1.jpg', 'mangue-2.jpg', 'mangue-3.jpg', 'mangue-4.jpg', 'mangue-5.jpg'],
     colors: ['#5a6b35', '#d8cbb3'],
     material: 'fio de malha',
   },
@@ -110,7 +113,7 @@ export const pieces: Piece[] = [
     slug: 'vela',
     name: 'Vela', // nome provisório
     text: 'Preta, com o recorte em V de uma vela ao vento e argolas prateadas na alça.',
-    photos: ['vela-1.jpg', 'vela-2.jpg', 'vela-3.jpg'],
+    photos: ['vela-2.jpg', 'vela-3.jpg', 'vela-1.jpg', 'vela-4.jpg'],
     // Videos are off the site for now (Rafa, 13/12). The V-cut video is public/videos/preto-argola.mp4.
     colors: ['#1b1713', '#9a9a9a'],
     material: 'fio de malha',
@@ -119,7 +122,7 @@ export const pieces: Piece[] = [
     slug: 'corrente',
     name: 'Corrente', // nome provisório
     text: 'Preta, com alça larga de crochê costurada de argolas prateadas, feito os elos de uma corrente.',
-    photos: ['corrente-1.jpg', 'corrente-3.jpg', 'corrente-4.jpg'],
+    photos: ['corrente-1.jpg', 'corrente-3.jpg', 'corrente-4.jpg', 'corrente-5.jpg'],
     colors: ['#1b1713', '#c0c0c0'],
     material: 'fio de malha',
   },

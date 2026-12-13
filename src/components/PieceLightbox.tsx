@@ -10,6 +10,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
+import { SPECIAL_LABEL, SPECIAL_STAR } from '../lib/special';
 import type { LightboxPiece, Slide } from '../lib/gallery';
 import './PieceLightbox.css';
 
@@ -224,7 +225,15 @@ export default function PieceLightbox({ pieces, sizeGuide, children }: Props) {
 
             <div className="lb__info">
               <p className="lb__count" aria-live="polite">{slideLabel(piece.slides, index)}</p>
-              <h2 id="lb-title">{piece.name}</h2>
+              <h2 id="lb-title">
+                {piece.name}
+                {piece.special && (
+                  <span className="special special--inline">
+                    <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points={SPECIAL_STAR} /></svg>
+                    <span className="special__text">{SPECIAL_LABEL}</span>
+                  </span>
+                )}
+              </h2>
               <p className="lb__text">{piece.text}</p>
               <dl className="lb__size">
                 <dt>Medidas</dt><dd>{piece.size || '—'}</dd>
