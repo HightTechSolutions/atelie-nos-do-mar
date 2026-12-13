@@ -122,7 +122,7 @@ function mediaCount(photos: number, video: boolean) {
                   {piece.fits && <p class="piece__size">Cabe: {piece.fits}</p>}
                   <div class="piece__meta">
                     <span class="pill">{piece.material}</span>
-                    <span class="dots" role="img" aria-label={`${piece.colors.length} cores`}>
+                    <span class="dots" role="img" aria-label={piece.colors.length === 1 ? "1 cor" : `${piece.colors.length} cores`}>
                       {piece.colors.map((c) => <i style={`background:${c}`} />)}
                     </span>
                   </div>

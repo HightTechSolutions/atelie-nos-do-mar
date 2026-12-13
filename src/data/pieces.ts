@@ -52,7 +52,7 @@ export const pieces: Piece[] = [
   {
     slug: 'flores',
     name: 'Alga',
-    text: 'Verde musgo com flores de crochê e um miolo laranja. Um jardim pra levar no ombro.',
+    text: 'Verde musgo com flores de crochê verdes e uma laranja. Um jardim pra levar no ombro.',
     photos: ['flores-1.jpg', 'flores-3.jpg'],
     colors: ['#5a6b35', '#d0611c'],
     material: 'fio de malha',
@@ -63,8 +63,8 @@ export const pieces: Piece[] = [
     slug: 'marrom-charme',
     name: 'Castanha',
     text: 'Marrom de terra e trama fechada. A alça é totalmente regulável: no ombro, transversal ou curtinha.',
-    photos: ['marrom-charme-1.jpg', 'marrom-charme-2.jpg', 'marrom-charme-3.jpg'],
-    colors: ['#4a2e1f', '#c8662a'],
+    photos: ['marrom-charme-2.jpg', 'marrom-charme-3.jpg', 'marrom-charme-1.jpg'],
+    colors: ['#4a2e1f'],
     material: 'fio de malha',
     size: { width: 30, height: 18, depth: 7, strap: 'regulável até 120 cm' }, // TODO medidas reais (fictício)
     fits: 'celular, carteira, garrafinha e óculos', // TODO medidas reais (fictício)
@@ -83,7 +83,7 @@ export const pieces: Piece[] = [
     slug: 'preto-argola',
     name: 'Âncora',
     text: 'Preta, com argolas prateadas segurando a alça. Básica do jeito certo.',
-    photos: ['preto-argola-1.jpg', 'preto-argola-2.jpg', 'preto-argola-3.jpg'],
+    photos: ['preto-argola-2.jpg', 'preto-argola-4.jpg'],
     video: 'preto-argola.mp4',
     poster: 'preto-argola-poster.jpg',
     colors: ['#1b1713', '#9a9a9a'],
@@ -93,7 +93,7 @@ export const pieces: Piece[] = [
   },
   {
     slug: 'cereja',
-    name: 'Coral',
+    name: 'Cerejinha',
     text: 'Rosa cereja, alça fininha e franjinhas nas pontas.',
     photos: ['cereja-1.jpg', 'cereja-2.jpg'],
     colors: ['#d81b4f', '#9a9a9a'],
