@@ -10,13 +10,14 @@ A gift from Rafa to his girlfriend, Sarah Fernandes, who runs the crochet atelie
 It is a project in the HighTech workspace, not a harness plugin.
 
 ## Status (12/12/2026)
-- Live: https://highttechsolutions.github.io/atelie-nos-do-mar/ (GitHub Pages). 16/12: moving to Cloudflare Pages, same setup as car-copilot, at https://atelie-nos-do-mar.pages.dev (branch `deploy/cloudflare-pages`; setup steps in `docs/deploy.md`). Issues #1 to #8 on the org board.
+- Live: https://atelienosdomar.pages.dev (Cloudflare Pages since 16/12, same setup as car-copilot; `docs/deploy.md`). Auto deploy waits for a valid `CLOUDFLARE_API_TOKEN` secret; until then deploy from a PC with `npx wrangler pages deploy dist --project-name=atelienosdomar --branch=main`. Old GitHub Pages address still up until unpublished. Issues #1 to #8 on the org board.
 - Done: #1 skeleton (PR #9), logo concepts (PR #10), final logo (PR #12), one-page site with animations (#2, PR #14), real photos for 6 pieces, process and about (#5, PR #16), sea-themed piece names approved by Rafa: Alga, Castanha, Moranguete, Âncora, Cerejinha (was Coral, 13/12), Pôr do Sol (PRs #18, #19; slugs keep the old names). Now 9 pieces with Mangue, Vela, Corrente (PR #31). "About" copy approved.
 - Look: handmade neo-brutalism in Sarah's colors (ADR 0001). Logo = moss starburst + her signature (`src/assets/brand/`, `Logo.astro`).
 - Raw photos/videos in `materiais/` (git-ignored, videos muted and renamed by content).
 - Done: #4 gallery with lightbox, swipe and video (PR #17, follow-ups #20), #6 performance/a11y/sharing (PR #22, Lighthouse mobile 95/100/100/100), #7 GitHub Pages (PR #21). Sent to Sarah for feedback (12/12). Next: her feedback; #8 (domain) and Cloudflare later.
 - 13/12: 9 pieces (new: Mangue, Vela, Corrente, names provisional), studio-beige photo treatment (#29, tool in `materiais/tratadas/_tool/treat2.py`, run alone: 8 GB machine), size guide popover, process detail photo. Pending: Sarah's photo review, real measures, "preço especial" tag, metal tag (#30).
 - 13/12, photos v3 (#32): fixes from Rafa and Sarah's review, new Alga cover, every piece ends with a detail close-up. Tool `materiais/tratadas/_tool/treat3.py` (per-photo options, see `docs/knowledge/photo-treatment.md`); originals in `materiais/tratadas/orig/`, final in `v5/`. "preço especial" seal ready (#33): `special: true` on a piece; no piece marked until Sarah picks.
+- 16/12: one page per piece (`src/pages/pecas/[slug].astro`, URL from the name via `pageSlug`: renaming a piece changes its link) with share (native sheet, copy, WhatsApp) and "Quero essa" (copies the link, opens the DM); share in the lightbox too (`src/lib/share.ts`). FAQ with Sarah's answers (`home.faq`, also FAQPage JSON-LD and `/llms.txt`). Angra dos Reis (RJ) in about, title and Google data (`site.city`). SEO: sitemap, robots, llms.txt, Search Console file in `public/`.
 - Open questions for Rafa: cut a 2 s clip from `macrame-antigo-painel-pronto.mp4`?; prices on the site (default: no).
 
 ## Stack

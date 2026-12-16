@@ -7,7 +7,7 @@ import react from '@astrojs/react';
 // and keeps working if the site ever moves under a sub-path again.
 // With a custom domain (issue #8), `site` becomes the domain.
 export default defineConfig({
-  site: 'https://atelie-nos-do-mar.pages.dev',
+  site: 'https://atelienosdomar.pages.dev',
   integrations: [react()],
   build: {
     // One page with ~24 KB of CSS: inlining it removes the render-blocking request.

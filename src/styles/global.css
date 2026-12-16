@@ -221,3 +221,27 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/* "Link copiado" message (src/lib/share.ts). */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.5rem;
+  z-index: 100;
+  translate: -50% 150%;
+  max-width: min(92vw, 26rem);
+  padding: 0.8rem 1.3rem;
+  border: var(--stroke);
+  border-radius: 999px;
+  background: var(--moss);
+  color: var(--paper);
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 4px 4px 0 var(--ink);
+  opacity: 0;
+  transition: translate 0.35s var(--ease), opacity 0.35s var(--ease);
+}
+.toast--on {
+  translate: -50% 0;
+  opacity: 1;
+}

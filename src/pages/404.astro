@@ -1,0 +1,43 @@
+---
+// Real "not found" page: Cloudflare Pages serves it with status 404 instead of the home
+// page (a "soft 404" for Google), e.g. for an old link after a piece is renamed.
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { withBase } from '../lib/url';
+---
+
+<Base title="Página não encontrada" noindex>
+  <main class="lost wrap">
+    <Logo size={110} decorative />
+    <p class="eyebrow">erro 404</p>
+    <h1>Esse nó se desfez.</h1>
+    <p>A página que você procurou não existe mais, ou o link mudou.</p>
+    <div class="actions">
+      <a class="btn" href={withBase('/#pecas')}>Ver as peças</a>
+      <a class="btn btn--ghost" href={withBase('/')}>Página inicial</a>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .lost {
+    min-height: 80vh;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: 0.8rem;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 7vw, 3.4rem);
+    margin: 0;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+    margin-top: 0.8rem;
+  }
+</style>
