@@ -259,6 +259,7 @@ export default function PieceLightbox({ pieces, sizeGuide, children }: Props) {
                     const url = new URL(piece.url, location.href).href;
                     const result = await sharePiece({ url, title: piece.name, text: `Olha essa bolsa ${piece.name}, do Ateliê Nós do Mar:` });
                     if (result === 'copied') toast('Link copiado! Agora é só colar onde quiser.');
+                    if (result === 'failed') toast('Não consegui compartilhar: abra a página da peça e copie o link.');
                   }}
                 >
                   <span aria-hidden="true">↗</span> Compartilhar

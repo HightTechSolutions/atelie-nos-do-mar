@@ -28,7 +28,7 @@ const others = pieces.filter((p) => p !== piece);
 const breadcrumb = {
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Peças', item: new URL(homeUrl + '#pecas', url).href },
+    { '@type': 'ListItem', position: 1, name: 'Início', item: new URL(homeUrl, url).href },
     { '@type': 'ListItem', position: 2, name: piece.name, item: url },
   ],
 };

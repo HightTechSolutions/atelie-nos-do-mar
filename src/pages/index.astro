@@ -115,11 +115,11 @@ function mediaCount(photos: number, video: boolean) {
                     <span class="special__text">{SPECIAL_LABEL}</span>
                   </span>
                 )}
-                {/* alt="" on purpose: the name and text right below describe the photo. */}
+                {/* The button's aria-label is what screen readers say; the alt is for Google Images. */}
                 {hasMedia ? (
                   <button type="button" class="piece__media piece__open" data-open-piece={piece.slug} aria-haspopup="dialog" aria-label={`Ver ${piece.name}: ${count}`}>
                     {cover && (
-                      <Picture src={cover} alt="" formats={['avif', 'webp']} widths={[400, 640, 800, 1200]} sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 90vw" />
+                      <Picture src={cover} alt={`Bolsa ${piece.name}, de ${piece.material}`} formats={['avif', 'webp']} widths={[400, 640, 800, 1200]} sizes="(min-width: 64rem) 24rem, (min-width: 40rem) 45vw, 90vw" />
                     )}
                     <span class="piece__count" aria-hidden="true">{piece.video && <b>▶</b>}{count}</span>
                   </button>

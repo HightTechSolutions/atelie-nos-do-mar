@@ -21,6 +21,7 @@ const { title, description = site.description, noindex = false, image, structure
 const fullTitle = title ? `${title} · ${site.name}` : site.seoTitle;
 // Absolute URLs need `site` (astro.config.mjs); without it these tags are left out.
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const brandImage = Astro.site ? new URL(withBase('og.jpg'), Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL(image?.src ?? withBase('og.jpg'), Astro.site).href : undefined;
 const ogSize = image ?? { width: 1200, height: 630, alt: `${site.name}: ${site.tagline}` };
 // Structured data so Google knows the brand, its Instagram and its logo (schema.org).
@@ -34,7 +35,8 @@ const jsonLd = home && JSON.stringify({
       name: site.name,
       url: home,
       logo: new URL(withBase('apple-touch-icon.png'), home).href,
-      image: ogImage,
+      // Always the brand card, not the photo of the page (the same entity on every page).
+      image: brandImage,
       description: site.description,
       sameAs: [site.instagramUrl],
       address: { '@type': 'PostalAddress', addressLocality: site.city, addressRegion: site.stateCode, addressCountry: 'BR' },
