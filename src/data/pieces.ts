@@ -43,6 +43,15 @@ export interface PieceSize {
 }
 
 /** "25 × 18 × 6 cm · alça 110 cm" */
+/**
+ * The piece's own page, from its display name: "Pôr do Sol" -> "por-do-sol".
+ * (The `slug` keeps the old working names for files; the URL follows the name people see.)
+ * Renaming a piece changes its URL, so links shared before stop working.
+ */
+export function pageSlug(piece: Pick<Piece, 'name'>): string {
+  return piece.name.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
+
 export function sizeLabel(size: PieceSize): string {
   const dims = [size.width, size.height, size.depth].filter((n) => n != null).join(' × ');
   return size.strap ? `${dims} cm · alça ${size.strap}` : `${dims} cm`;

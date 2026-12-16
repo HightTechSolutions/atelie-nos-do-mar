@@ -12,6 +12,7 @@ import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { SPECIAL_LABEL, SPECIAL_STAR } from '../lib/special';
 import type { LightboxPiece, Slide } from '../lib/gallery';
+import { sharePiece, toast } from '../lib/share';
 import './PieceLightbox.css';
 
 gsap.registerPlugin(useGSAP);
@@ -251,6 +252,19 @@ export default function PieceLightbox({ pieces, sizeGuide, children }: Props) {
                 </details>
               )}
               <span className="lb__pill">{piece.material}</span>
+              <div className="lb__share">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const url = new URL(piece.url, location.href).href;
+                    const result = await sharePiece({ url, title: piece.name, text: `Olha essa bolsa ${piece.name}, do Ateliê Nós do Mar:` });
+                    if (result === 'copied') toast('Link copiado! Agora é só colar onde quiser.');
+                  }}
+                >
+                  <span aria-hidden="true">↗</span> Compartilhar
+                </button>
+                <a href={piece.url}>Ver página da peça →</a>
+              </div>
               {count > 1 && (
                 <ul className="lb__thumbs" aria-label="Fotos e vídeo">
                   {piece.slides.map((s, i) => (

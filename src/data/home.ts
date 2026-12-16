@@ -13,6 +13,7 @@ export const home = {
     { label: 'Peças', href: '#pecas' },
     { label: 'Processo', href: '#processo' },
     { label: 'Sobre', href: '#sobre' },
+    { label: 'Dúvidas', href: '#duvidas' },
     { label: 'Encomendas', href: '#encomendas' },
   ],
 
@@ -59,12 +60,41 @@ export const home = {
     title: 'Oi, eu sou a Sarah',
     paragraphs: [
       'Comecei no macramê, dando nós em painéis e cordas. Aos poucos fui mergulhando no crochê e me encontrei nas bolsas.',
+      'Moro em Angra dos Reis, do lado do mar, e boa parte da inspiração vem dele. Aquariana que sou, a água sempre foi meu lugar.',
       'Hoje eu brinco com cores, texturas e recortes, sempre com o mar por perto. O nome diz tudo: nós, de nó, e nós, de a gente.',
     ],
     path: ['macramê', 'crochê', 'bolsas'],
     photo: sarah,
     photoAlt: 'Sarah segurando uma bolsa verde de crochê na frente do rosto',
     caption: 'eu e uma das primeiras',
+  },
+
+  // Answers in Sarah's words (16/12). Also go to Google (FAQPage) and /llms.txt.
+  faq: {
+    eyebrow: 'dúvidas',
+    title: 'Perguntas frequentes',
+    items: [
+      {
+        q: 'Gostei de um modelo, mas queria mudar um detalhe. Dá?',
+        a: 'Dá sim! Alça maior, outra cor, outro tamanho: me chama pra conversar que a gente desenha junto o melhor modelo pra você.',
+      },
+      {
+        q: 'Como funciona o pagamento?',
+        a: 'Costumo pedir pelo menos 50% do valor como sinal pra começar a sua peça.',
+      },
+      {
+        q: 'E o frete?',
+        a: 'Eu calculo o frete da sua bolsa e já incluo no pagamento.',
+      },
+      {
+        q: 'Quanto tempo demora pra chegar?',
+        a: 'Envio tudo pelos Correios e costumo postar em 1 a 3 dias úteis, no máximo. Assim que recebo o prazo dos Correios, te passo. A encomenda vai no seu CPF e eu te mando o link de rastreio pra você acompanhar.',
+      },
+      {
+        q: 'De onde sai a sua bolsa?',
+        a: 'Do meu ateliê em Angra dos Reis, no Rio de Janeiro, pertinho do mar.',
+      },
+    ],
   },
 
   order: {

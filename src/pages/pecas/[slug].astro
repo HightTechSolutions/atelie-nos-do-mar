@@ -1,0 +1,396 @@
+---
+// One page per piece (/pecas/alga/): its own link to share, to send to Sarah as a reference,
+// and one more door in from Google and AI assistants. Built from the same data as the home grid.
+import type { GetStaticPaths } from 'astro';
+import { Picture, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Logo from '../../components/Logo.astro';
+import PiecePlaceholder from '../../components/PiecePlaceholder.astro';
+import { site } from '../../data/site';
+import { home } from '../../data/home';
+import { pieces, pageSlug, sizeLabel, type Piece } from '../../data/pieces';
+import { pieceImage } from '../../lib/media';
+import { SPECIAL_LABEL, SPECIAL_STAR } from '../../lib/special';
+import { withBase } from '../../lib/url';
+
+export const getStaticPaths = (() =>
+  pieces.map((piece) => ({ params: { slug: pageSlug(piece) }, props: { piece } }))) satisfies GetStaticPaths;
+
+const { piece } = Astro.props as { piece: Piece };
+const url = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const homeUrl = withBase('/');
+const cover = piece.photos[0] ? pieceImage(piece.photos[0]) : undefined;
+// Share preview (WhatsApp, Instagram): the bag itself, as a JPEG most apps accept.
+const og = cover && (await getImage({ src: cover, width: 1200, format: 'jpg', quality: 80 }));
+const description = `${piece.name}: ${piece.text} Bolsa de ${piece.material} feita à mão pela Sarah em ${site.city}, sob encomenda.`;
+const share = { url, title: `${piece.name} · ${site.name}`, text: `Olha essa bolsa ${piece.name}, do ${site.name}:` };
+const others = pieces.filter((p) => p !== piece);
+const breadcrumb = {
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Peças', item: new URL(homeUrl + '#pecas', url).href },
+    { '@type': 'ListItem', position: 2, name: piece.name, item: url },
+  ],
+};
+---
+
+<Base
+  title={`${piece.name}, bolsa de ${piece.material}`}
+  description={description}
+  image={og ? { src: og.src, width: Number(og.attributes.width), height: Number(og.attributes.height), alt: `Bolsa ${piece.name}` } : undefined}
+  structured={[breadcrumb]}
+>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="top wrap">
+    <a href={homeUrl} aria-label={`${site.name}, página inicial`}><Logo size={46} horizontal decorative /></a>
+    <a class="btn top__dm" href={site.dmUrl} target="_blank" rel="noopener">DM</a>
+  </header>
+
+  <main id="conteudo" class="wrap">
+    <a class="back" href={homeUrl + '#pecas'}>← todas as peças</a>
+
+    <div class="layout">
+      <div class="photos">
+        {
+          piece.photos.length ? (
+            piece.photos.map((name, i) => (
+              <figure class="card photo">
+                <Picture
+                  src={pieceImage(name)}
+                  alt={`Bolsa ${piece.name}, foto ${i + 1} de ${piece.photos.length}`}
+                  formats={['avif', 'webp']}
+                  widths={[480, 800, 1200]}
+                  sizes="(min-width: 56rem) 55vw, 92vw"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 ? 'high' : undefined}
+                />
+              </figure>
+            ))
+          ) : (
+            <figure class="card photo"><PiecePlaceholder colors={piece.colors} label={piece.name} id={piece.slug} /></figure>
+          )
+        }
+      </div>
+
+      <aside class="info card">
+        <p class="eyebrow">{piece.material} · feita à mão</p>
+        <h1>
+          {piece.name}
+          {piece.special && (
+            <span class="special special--inline">
+              <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points={SPECIAL_STAR} /></svg>
+              <span class="special__text">{SPECIAL_LABEL}</span>
+            </span>
+          )}
+        </h1>
+        <p class="text">{piece.text}</p>
+        <dl>
+          <dt>Medidas</dt><dd>{piece.size ? sizeLabel(piece.size) : 'me pergunta na DM'}</dd>
+          {piece.fits && (<><dt>Cabe</dt><dd>{piece.fits}</dd></>)}
+          <dt>Cores</dt>
+          <dd class="dots" role="img" aria-label={piece.colors.length === 1 ? '1 cor' : `${piece.colors.length} cores`}>
+            {piece.colors.map((c) => <i style={`background:${c}`} />)}
+          </dd>
+        </dl>
+
+        <div class="actions">
+          <a class="btn" href={site.dmUrl} target="_blank" rel="noopener" data-order={url}>Quero essa</a>
+          <button type="button" class="btn btn--ghost" data-share={JSON.stringify(share)}>
+            <span aria-hidden="true">↗</span> Compartilhar
+          </button>
+        </div>
+        <p class="hint">Ao tocar em <b>Quero essa</b>, o link desta bolsa é copiado: é só colar na conversa comigo.</p>
+
+        <div class="share-row">
+          <a href={`https://wa.me/?text=${encodeURIComponent(`${share.text} ${url}`)}`} target="_blank" rel="noopener">WhatsApp</a>
+          <button type="button" data-copy={url}>Copiar link</button>
+        </div>
+
+        <p class="hand note">gostou mas quer mudar algo? me chama que a gente desenha junto ✶</p>
+      </aside>
+    </div>
+
+    <section class="others" aria-labelledby="others-h">
+      <h2 id="others-h">Outras peças</h2>
+      <ul>
+        {
+          others.map((p) => {
+            const img = p.photos[0] && pieceImage(p.photos[0]);
+            return (
+              <li>
+                <a class="card other" href={withBase(`pecas/${pageSlug(p)}/`)}>
+                  {img ? (
+                    <Picture src={img} alt="" formats={['avif', 'webp']} widths={[240, 400]} sizes="(min-width: 56rem) 12rem, 45vw" />
+                  ) : (
+                    <PiecePlaceholder colors={p.colors} label={p.name} id={`o-${p.slug}`} />
+                  )}
+                  <span>{p.name}</span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <Logo size={40} horizontal decorative />
+    <a href={site.instagramUrl} target="_blank" rel="noopener">@{site.instagram}</a>
+    <p class="hand">{home.footer} em {site.city}</p>
+  </footer>
+</Base>
+
+<script>
+  import { copyLink, sharePiece, toast } from '../../lib/share';
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-share]')) {
+    button.addEventListener('click', async () => {
+      const result = await sharePiece(JSON.parse(button.dataset.share!));
+      if (result === 'copied') toast('Link copiado! Agora é só colar onde quiser.');
+      if (result === 'failed') toast('Não consegui compartilhar: copie o endereço lá em cima.');
+    });
+  }
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    button.addEventListener('click', async () => {
+      toast((await copyLink(button.dataset.copy!)) ? 'Link copiado!' : 'Não consegui copiar o link.');
+    });
+  }
+  // "Quero essa": copy the link, then the DM opens (the link itself does that), so she gets the reference.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-order]')) {
+    link.addEventListener('click', () => {
+      copyLink(link.dataset.order!).then((ok) => ok && toast('Link copiado: cole na conversa com a Sarah.'));
+    });
+  }
+</script>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -999px;
+  }
+  .skip:focus {
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    background: var(--paper);
+    padding: 0.5rem 1rem;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 1.1rem;
+  }
+  .top a:first-child {
+    color: inherit;
+    text-decoration: none;
+  }
+  .top__dm {
+    padding: 0.55em 1.2em;
+  }
+  .back {
+    display: inline-block;
+    margin: 0.5rem 0 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start;
+  }
+  /* Cover across the top, the rest in pairs (or a row of three when there are three). */
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1rem;
+  }
+  .photo {
+    margin: 0;
+    aspect-ratio: 3 / 4;
+    grid-column: span 3;
+  }
+  .photo:first-child {
+    grid-column: 1 / -1;
+  }
+  .photos:has(> .photo:nth-child(4):last-child) .photo:not(:first-child) {
+    grid-column: span 2;
+  }
+  .photo :global(img),
+  .photo :global(svg) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .info {
+    position: sticky;
+    top: 1.5rem;
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    overflow: visible;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    line-height: 1;
+    margin: 0.4rem 0 1rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .text {
+    font-size: 1.1rem;
+    line-height: 1.55;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem 1rem;
+    margin: 1.4rem 0;
+    padding: 1rem 0;
+    border-block: 2px dashed var(--ink-soft);
+  }
+  dt {
+    font-weight: 800;
+  }
+  dd {
+    margin: 0;
+  }
+  .dots {
+    display: flex;
+    padding-left: 0.35rem;
+  }
+  .dots i {
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    margin-left: -0.35rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+  .actions button {
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .hint {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin: 0.9rem 0 0;
+  }
+  .share-row {
+    display: flex;
+    gap: 1.2rem;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+  }
+  .share-row a,
+  .share-row button {
+    font: inherit;
+    font-weight: 700;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    padding: 0;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .note {
+    font-size: 1.45rem;
+    color: var(--moss-deep);
+    margin: 1.4rem 0 0;
+    rotate: -1.5deg;
+  }
+  .others {
+    margin: clamp(3rem, 8vw, 5rem) 0;
+  }
+  .others h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+  }
+  .others ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    gap: 1rem;
+  }
+  .other {
+    display: block;
+    color: var(--ink);
+    text-decoration: none;
+    transition: transform 0.2s var(--ease);
+  }
+  .other:hover {
+    transform: rotate(-1.5deg) translateY(-3px);
+  }
+  .other :global(img),
+  .other :global(svg) {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+  }
+  .other span {
+    display: block;
+    padding: 0.55rem 0.8rem;
+    font-weight: 800;
+    border-top: var(--stroke);
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 2rem 3rem;
+    border-top: var(--stroke);
+  }
+  .foot a {
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .foot p {
+    font-size: 1.3rem;
+    margin: 0;
+  }
+  @media (max-width: 56rem) {
+    .layout {
+      grid-template-columns: 100%;
+    }
+    .info {
+      position: static;
+    }
+    .photos {
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-auto-columns: 82%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 0 0.6rem 0.9rem 0;
+    }
+    .photo,
+    .photo:first-child,
+    .photos:has(> .photo:nth-child(4):last-child) .photo:not(:first-child) {
+      grid-column: auto;
+      scroll-snap-align: start;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .other {
+      transition: none;
+    }
+    .other:hover {
+      transform: none;
+    }
+  }
+</style>

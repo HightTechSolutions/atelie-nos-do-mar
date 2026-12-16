@@ -145,6 +145,33 @@ html.lightbox-open {
   padding: 1rem 1.2rem 1.2rem;
 }
 /* On the phone the thumbnails come first, right under the photo, so they stay on screen. */
+.lb__share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.2rem;
+}
+.lb__share button {
+  font: inherit;
+  font-weight: 800;
+  padding: 0.55em 1.1em;
+  border: var(--stroke);
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  cursor: pointer;
+}
+.lb__share button:active {
+  translate: 3px 3px;
+  box-shadow: none;
+}
+.lb__share a {
+  color: var(--ink);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
 .lb__thumbs {
   order: -1;
 }
