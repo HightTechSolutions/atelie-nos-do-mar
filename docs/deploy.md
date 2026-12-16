@@ -1,33 +1,29 @@
 # Deploy
 
-Host now: **GitHub Pages**, built by GitHub Actions (`.github/workflows/deploy.yml`) on every push to `main`. A first version for Sarah to see and comment on (issue #7). Cloudflare Pages and a custom domain (#8) come later.
+Host: **Cloudflare Pages** (free plan), the same setup as `car-copilot`. Address: `https://atelie-nos-do-mar.pages.dev`.
 
-Address: `https://highttechsolutions.github.io/atelie-nos-do-mar/` (not published yet).
+Until 16/12 the site was on GitHub Pages (`highttechsolutions.github.io/atelie-nos-do-mar/`, issue #7). It moved because Cloudflare serves it at the root of its own address, works with a private repo, adds a preview URL per deploy and takes a custom domain (#8) with free HTTPS.
 
-## Blocker: private repo
-GitHub Pages does not publish private repos on the Free plan, and this repo is private. Publishing needs Rafa to decide to make the repo **public**. If it goes public, anyone can read the code, the docs and the photos in `src/assets/` (the raw `materiais/` folder is git-ignored and never goes up). Check the history for anything that should not be public before switching.
-
-## How the build works
-- Official Astro action (`withastro/action`) installs, builds and uploads `dist/`; `actions/deploy-pages` publishes it.
+## How
+- `.github/workflows/deploy.yml`: every PR installs and builds; every push to `main` also runs `wrangler pages deploy dist --project-name=atelie-nos-do-mar`.
+- The deploy step is skipped until the secrets exist, so the workflow stays green before setup.
+- `npm ci --omit=dev`: production dependencies only, so the `ffmpeg-static` dev dependency (used locally by `npm run video`) does not download its ~80 MB binary on every build. Everything `astro build` needs is in `dependencies`.
 - Node 22 (`node-version` in the workflow).
-- `NPM_CONFIG_OMIT=dev`: installs production dependencies only, so the `ffmpeg-static` dev dependency (used locally by `npm run video`) does not download its ~80 MB binary on every build. Everything `astro build` needs is in `dependencies`.
-- `astro.config.mjs` has `site: 'https://highttechsolutions.github.io'` and `base: '/atelie-nos-do-mar'`: the site lives under a sub-path. Images from `astro:assets` and bundled CSS/JS get the prefix on their own; **files in `public/` (favicon, videos, a future og:image) must go through `withBase()`** from `src/lib/url.ts`. In-page anchors (`#pecas`) need nothing.
+- `astro.config.mjs`: `site` is the address, no `base` (served at the root). Keep linking files in `public/` through `withBase()` from `src/lib/url.ts`: it is a no-op now and protects a future sub-path.
+- `public/_headers`: `/_astro/*` (hashed files) cached forever; HTML revalidated.
 
-Check it locally the same way:
+Check it locally:
 ```
 npm run build
-npm run preview   # http://localhost:4321/atelie-nos-do-mar/
+npm run preview   # http://localhost:4321/
 ```
 
-## First setup (once, by Rafa)
-1. Decide on making the repo public (see Blocker). Settings → General → Danger Zone → Change visibility.
-2. Settings → **Pages** → Build and deployment → Source: **GitHub Actions**.
-3. Merge to `main` (or Actions → Deploy to GitHub Pages → Run workflow). The run shows the address at the end.
-4. Open the address on the phone (375 px) and on the computer (1280 px): photos, gallery, video, fonts, animations, favicon.
-5. Write the address here and in issue #7.
-
-## Later: Cloudflare Pages
-Keeps the repo private and adds PR previews. Settings: build command `npm ci --omit=dev && npm run build`, output `dist`, env `SKIP_DEPENDENCY_INSTALL=true`, Node pinned with `NODE_VERSION=22` (the Pages image defaults to Node 18). Remove `base` from `astro.config.mjs` and set `site` to the new address.
+## One-time setup (Rafa, needs the Cloudflare account)
+1. Create the project: `npx wrangler pages project create atelie-nos-do-mar --production-branch=main` (logged in), or dashboard > Workers & Pages > Create > Pages > Direct Upload.
+2. GitHub repo secrets, same values as `car-copilot` (names only here): `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. With `gh`: `gh secret set CLOUDFLARE_API_TOKEN` and `gh secret set CLOUDFLARE_ACCOUNT_ID` (each asks for the value).
+3. Merge to `main` (or Actions > Build and deploy > Run workflow).
+4. Open the address on the phone (375 px) and on the computer (1280 px): photos, gallery, video, fonts, animations, favicon, share preview (og:image).
+5. Turn off GitHub Pages (Settings > Pages > Unpublish) so there is only one address.
 
 ## Custom domain
-Issue #8: register a `.com.br` at registro.br and point it at the host. With a domain, `base` goes away and `site` becomes the domain.
+Issue #8: register a `.com.br` at registro.br and add it in the Pages project (Custom domains). Then set `site` in `astro.config.mjs` to the domain.

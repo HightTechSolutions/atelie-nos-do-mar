@@ -1,44 +1,41 @@
-# Publishes the site on GitHub Pages on every push to main (issue #7).
-# Address: https://highttechsolutions.github.io/atelie-nos-do-mar/
-# Setup and caveats: docs/deploy.md
-name: Deploy to GitHub Pages
+# Builds the site on every PR and publishes it to Cloudflare Pages on every push to main.
+# Address: https://atelie-nos-do-mar.pages.dev (same setup as car-copilot). Details: docs/deploy.md
+name: Build and deploy
 
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  deployments: write
 
-# One deploy at a time; a newer push replaces a queued one.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
       - uses: actions/checkout@v7
-      - name: Install, build and upload
-        uses: withastro/action@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
-        env:
-          # Production deps only: the ffmpeg-static dev dependency (used locally
-          # by `npm run video`) would download an ~80 MB binary on every build.
-          NPM_CONFIG_OMIT: dev
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+          cache: npm
+      # Production deps only: the ffmpeg-static dev dependency (used locally by
+      # `npm run video`) would download an ~80 MB binary on every build.
+      - run: npm ci --omit=dev
+      - run: npm run build
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && env.HAS_CLOUDFLARE == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=atelie-nos-do-mar --branch=main
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
