@@ -1,4 +1,4 @@
 # Cloudflare Pages project (see docs/deploy.md). Used by `wrangler pages deploy` and `wrangler pages dev`.
-name = "atelie-nos-do-mar"
+name = "atelienosdomar"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-12-01"

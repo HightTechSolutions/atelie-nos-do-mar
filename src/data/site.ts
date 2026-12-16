@@ -4,6 +4,9 @@ export const site = {
   instagram: 'atelienosdomar',
   instagramUrl: 'https://www.instagram.com/atelienosdomar/',
   dmUrl: 'https://ig.me/m/atelienosdomar',
-  description: 'Peças artesanais em crochê e fio de malha, feitas à mão, sob encomenda.',
+  description:
+    'Bolsas artesanais de crochê e fio de malha, feitas à mão pela Sarah, sob encomenda e nas cores que você escolher. Peça pelo Instagram.',
   tagline: 'Bolsas feitas à mão, nó por nó.',
+  /** Browser tab and Google result title: the brand plus what people search for. */
+  seoTitle: 'Ateliê Nós do Mar · Bolsas de crochê e fio de malha feitas à mão',
 } as const;

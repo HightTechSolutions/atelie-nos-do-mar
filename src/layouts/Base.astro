@@ -14,10 +14,30 @@ interface Props {
 }
 
 const { title, description = site.description, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} · ${site.name}` : site.name;
+const fullTitle = title ? `${title} · ${site.name}` : site.seoTitle;
 // Absolute URLs need `site` (astro.config.mjs); without it these tags are left out.
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const ogImage = Astro.site ? new URL(withBase('og.jpg'), Astro.site).href : undefined;
+// Structured data so Google knows the brand, its Instagram and its logo (schema.org).
+const home = Astro.site ? new URL(withBase('/'), Astro.site).href : undefined;
+const jsonLd = home && JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': home + '#atelie',
+      name: site.name,
+      url: home,
+      logo: new URL(withBase('apple-touch-icon.png'), home).href,
+      image: ogImage,
+      description: site.description,
+      sameAs: [site.instagramUrl],
+    },
+    { '@type': 'WebSite', name: site.name, url: home, inLanguage: 'pt-BR', publisher: { '@id': home + '#atelie' } },
+  ],
+});
+// Google Search Console ownership check (HTML tag method). Set PUBLIC_GOOGLE_SITE_VERIFICATION at build time.
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
 ---
 
 <!doctype html>
@@ -29,6 +49,8 @@ const ogImage = Astro.site ? new URL(withBase('og.jpg'), Astro.site).href : unde
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f7f3ec" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+    {!noindex && jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
