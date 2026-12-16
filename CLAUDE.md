@@ -10,7 +10,7 @@ A gift from Rafa to his girlfriend, Sarah Fernandes, who runs the crochet atelie
 It is a project in the HighTech workspace, not a harness plugin.
 
 ## Status (12/12/2026)
-- Live: https://highttechsolutions.github.io/atelie-nos-do-mar/ (GitHub Pages, deploy on every push to `main`). Repo is public (Pages needs it on the Free plan). Issues #1 to #8 on the org board.
+- Live: https://highttechsolutions.github.io/atelie-nos-do-mar/ (GitHub Pages). 16/12: moving to Cloudflare Pages, same setup as car-copilot, at https://atelie-nos-do-mar.pages.dev (branch `deploy/cloudflare-pages`; setup steps in `docs/deploy.md`). Issues #1 to #8 on the org board.
 - Done: #1 skeleton (PR #9), logo concepts (PR #10), final logo (PR #12), one-page site with animations (#2, PR #14), real photos for 6 pieces, process and about (#5, PR #16), sea-themed piece names approved by Rafa: Alga, Castanha, Moranguete, Âncora, Cerejinha (was Coral, 13/12), Pôr do Sol (PRs #18, #19; slugs keep the old names). Now 9 pieces with Mangue, Vela, Corrente (PR #31). "About" copy approved.
 - Look: handmade neo-brutalism in Sarah's colors (ADR 0001). Logo = moss starburst + her signature (`src/assets/brand/`, `Logo.astro`).
 - Raw photos/videos in `materiais/` (git-ignored, videos muted and renamed by content).
@@ -42,7 +42,7 @@ Must work on Windows, macOS and Linux (team rule).
 - Never download her Instagram media without asking Rafa; prefer originals she sends.
 - Raw media stays in `materiais/` (git-ignored, personal and heavy); only curated, resized copies go to `src/assets/pieces/`.
 - Copy is warm and short, never condescending.
-- The site lives under a sub-path on GitHub Pages (`base` in `astro.config.mjs`): link files in `public/` with `withBase()` from `src/lib/url.ts`, never a bare `/file`.
+- Link files in `public/` with `withBase()` from `src/lib/url.ts`, never a bare `/file` (no-op at the root on Cloudflare, safe if a sub-path returns).
 
 ## Code map
 - Copy and links (DM, Instagram): `src/data/site.ts`; home page sections (hero, process, about, order): `src/data/home.ts`

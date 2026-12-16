@@ -2,12 +2,12 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 
-// GitHub Pages for now (issue #7): the site lives under /atelie-nos-do-mar/.
-// Files in public/ must be linked through withBase() (src/lib/url.ts).
-// With a custom domain (issue #8), `site` becomes the domain and `base` goes away.
+// Cloudflare Pages (docs/deploy.md): served at the root, so no `base`.
+// Keep linking files in public/ through withBase() (src/lib/url.ts): it costs nothing
+// and keeps working if the site ever moves under a sub-path again.
+// With a custom domain (issue #8), `site` becomes the domain.
 export default defineConfig({
-  site: 'https://highttechsolutions.github.io',
-  base: '/atelie-nos-do-mar',
+  site: 'https://atelie-nos-do-mar.pages.dev',
   integrations: [react()],
   build: {
     // One page with ~24 KB of CSS: inlining it removes the render-blocking request.
