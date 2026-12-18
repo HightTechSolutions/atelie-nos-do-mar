@@ -6,7 +6,8 @@ Until 16/12 the site was on GitHub Pages (`highttechsolutions.github.io/atelie-n
 
 ## How
 - `.github/workflows/deploy.yml`: every PR installs and builds; every push to `main` also runs `wrangler pages deploy dist --project-name=atelie-nos-do-mar`.
-- The deploy step is skipped until the secrets exist, so the workflow stays green before setup.
+- When the secrets are missing, the deploy step is skipped and a warning ("Not deployed") shows on the run, so a green run without that warning means it was published.
+- The secrets can be repo or org secrets. Since 18/12 `CLOUDFLARE_ACCOUNT_ID` is an org secret (all repos); a repo secret with the same name wins over the org one.
 - `NPM_CONFIG_OMIT=dev` (job env): production dependencies only, also for the `npm i wrangler` of wrangler-action, so the `ffmpeg-static` dev dependency (used locally by `npm run video`) does not download its ~80 MB binary on every build. Everything `astro build` needs is in `dependencies`.
 - Node 22 (`node-version` in the workflow).
 - `astro.config.mjs`: `site` is the address, no `base` (served at the root). Keep linking files in `public/` through `withBase()` from `src/lib/url.ts`: it is a no-op now and protects a future sub-path.
