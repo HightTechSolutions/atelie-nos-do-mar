@@ -4,6 +4,8 @@ Host: **Cloudflare Pages** (free plan), the same setup as `car-copilot`. Address
 
 Until 16/12 the site was on GitHub Pages (`highttechsolutions.github.io/atelie-nos-do-mar/`, issue #7). It moved because Cloudflare serves it at the root of its own address, works with a private repo, adds a preview URL per deploy and takes a custom domain (#8) with free HTTPS.
 
+The old address now only redirects to the new one, keeping the path (`.github/pages-redirect/`, workflow `old-address-redirect.yml`, run by hand; issue #37). To take it down for good instead: repo Settings > Pages > Unpublish.
+
 ## How
 - `.github/workflows/deploy.yml`: every PR installs and builds; every push to `main` also runs `wrangler pages deploy dist --project-name=atelienosdomar`.
 - When the secrets are missing, the deploy step is skipped and a warning ("Not deployed") shows on the run, so a green run without that warning means it was published.
