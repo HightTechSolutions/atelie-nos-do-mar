@@ -1,6 +1,6 @@
 # Photo treatment (studio beige)
 
-Tool: `materiais/tratadas/_tool/treat3.py` (git-ignored, venv `.venv-photo`, rembg `isnet-general-use`). One photo per run: the PC has 8 GB.
+Tool: `materiais/ferramentas/tratamento-fotos/treat3.py` (git-ignored, venv `.venv-photo`, rembg `isnet-general-use`). One photo per run: the PC has 8 GB.
 
 - Mask the whole photo, then `--crop` for a close-up: the model fails on a crop alone (drops the bag body).
 - The model drops pieces: colored yarn back with `--sat N` (wall is near-neutral), black yarn with `--dark N`, a keychain/gloss with `--add box,hmax,smin`, metal rings with `--keep box`.

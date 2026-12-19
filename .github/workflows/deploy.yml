@@ -1,5 +1,5 @@
 # Builds the site on every PR and publishes it to Cloudflare Pages on every push to main.
-# Address: https://atelie-nos-do-mar.pages.dev (same setup as car-copilot). Details: docs/deploy.md
+# Address: https://atelienosdomar.pages.dev (same setup as car-copilot). Details: docs/deploy.md
 name: Build and deploy
 
 on:
@@ -25,6 +25,8 @@ jobs:
       # the ffmpeg-static dev dependency (used locally by `npm run video`) would
       # download an ~80 MB binary on every build.
       NPM_CONFIG_OMIT: dev
+      # Google Search Console ownership tag (docs/deploy.md). A repo variable, not a secret: it is public in the page.
+      PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -42,5 +44,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=atelie-nos-do-mar --branch=main
+          command: pages deploy dist --project-name=atelienosdomar --branch=main
           gitHubToken: ${{ secrets.GITHUB_TOKEN }}

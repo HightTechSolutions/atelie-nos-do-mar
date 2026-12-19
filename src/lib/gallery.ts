@@ -4,7 +4,7 @@
 import { getImage } from 'astro:assets';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { sizeLabel, type Piece } from '../data/pieces';
+import { pageSlug, showMaterialTag, sizeLabel, type Piece } from '../data/pieces';
 import { pieceImage } from './media';
 import { withBase } from './url';
 
@@ -16,12 +16,17 @@ export interface LightboxPiece {
   slug: string;
   name: string;
   text: string;
-  material: string;
+  /** Empty while every piece is the same material (see showMaterialTag). */
+  material?: string;
   /** "25 × 18 cm · alça 110 cm", when the piece has measurements. */
   size?: string;
   fits?: string;
   /** "preço especial" seal (issue #33). */
   special?: boolean;
+  /** "pronta entrega" tag. */
+  ready?: boolean;
+  /** The piece's own page (/pecas/alga/), to open and to share. */
+  url: string;
   slides: Slide[];
 }
 
@@ -71,10 +76,12 @@ export async function lightboxPieces(pieces: readonly Piece[]): Promise<Lightbox
       slug: piece.slug,
       name: piece.name,
       text: piece.text,
-      material: piece.material,
+      material: showMaterialTag ? piece.material : undefined,
       size: piece.size && sizeLabel(piece.size),
       fits: piece.fits,
       special: piece.special,
+      ready: piece.ready,
+      url: withBase(`pecas/${pageSlug(piece)}/`),
       slides: [
         ...(await Promise.all(piece.photos.map(photo))),
         ...(piece.video ? [await video(piece)] : []),
