@@ -3,6 +3,9 @@
 
 export const SPECIAL_LABEL = 'preço especial';
 
+/** Green tag for bags made and ready to ship (`ready: true`). */
+export const READY_LABEL = 'pronta entrega';
+
 /** Points of a 16-point star in a 100x100 box, for an SVG <polygon>. */
 export const SPECIAL_STAR = Array.from({ length: 32 }, (_, i) => {
   const r = i % 2 ? 41 : 49;

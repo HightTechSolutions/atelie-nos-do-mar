@@ -10,10 +10,10 @@ import Thread from '../components/Thread.astro';
 import PiecePlaceholder from '../components/PiecePlaceholder.astro';
 import { site } from '../data/site';
 import { home } from '../data/home';
-import { pieces, pageSlug, sizeLabel } from '../data/pieces';
+import { pieces, pageSlug, showMaterialTag, sizeLabel } from '../data/pieces';
 import { pieceImage } from '../lib/media';
 import { lightboxPieces } from '../lib/gallery';
-import { SPECIAL_LABEL, SPECIAL_STAR } from '../lib/special';
+import { READY_LABEL, SPECIAL_LABEL, SPECIAL_STAR } from '../lib/special';
 import PieceLightbox from '../components/PieceLightbox';
 import { withBase } from '../lib/url';
 
@@ -80,8 +80,10 @@ function mediaCount(photos: number, video: boolean) {
     </section>
 
     <div class="marquee-clip"><div class="marquee" aria-hidden="true">
+      {/* Four copies, moving one copy per loop: the strip is always wider than the screen
+          (one copy is ~1330 px on a 1920 px screen), so it never shows a gap or a jump. */}
       <div class="marquee__track">
-        {[0, 1].map(() => (
+        {[0, 1, 2, 3].map(() => (
           <span class="marquee__group">
             {marquee.map((word) => <span>{word}<b>✶</b></span>)}
           </span>
@@ -109,6 +111,7 @@ function mediaCount(photos: number, video: boolean) {
             const count = mediaCount(piece.photos.length, Boolean(piece.video));
             return (
               <li class="piece card" style={`--tilt: ${tilts[i % tilts.length]}`} data-rise>
+                {piece.ready && <span class="ready ready--card">{READY_LABEL}</span>}
                 {piece.special && (
                   <span class="special special--card">
                     <svg viewBox="0 0 100 100" aria-hidden="true"><polygon points={SPECIAL_STAR} /></svg>
@@ -137,7 +140,7 @@ function mediaCount(photos: number, video: boolean) {
                   </button>
                   {piece.fits && <p class="piece__size">Cabe: {piece.fits}</p>}
                   <div class="piece__meta">
-                    <span class="pill">{piece.material}</span>
+                    {showMaterialTag && <span class="pill">{piece.material}</span>}
                     <span class="dots" role="img" aria-label={piece.colors.length === 1 ? "1 cor" : `${piece.colors.length} cores`}>
                       {piece.colors.map((c) => <i style={`background:${c}`} />)}
                     </span>
@@ -476,7 +479,7 @@ function mediaCount(photos: number, video: boolean) {
   }
   @keyframes marquee {
     to {
-      transform: translateX(-50%);
+      transform: translateX(-25%); /* one copy out of four */
     }
   }
   @media (prefers-reduced-motion: reduce) {

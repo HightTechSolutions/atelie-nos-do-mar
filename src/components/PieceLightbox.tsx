@@ -10,7 +10,7 @@
 import { useEffect, useRef, useState, type MouseEvent, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { SPECIAL_LABEL, SPECIAL_STAR } from '../lib/special';
+import { READY_LABEL, SPECIAL_LABEL, SPECIAL_STAR } from '../lib/special';
 import type { LightboxPiece, Slide } from '../lib/gallery';
 import { sharePiece, toast } from '../lib/share';
 import './PieceLightbox.css';
@@ -249,6 +249,7 @@ export default function PieceLightbox({ pieces, sizeGuide, children }: Props) {
                   </span>
                 )}
               </h2>
+              {piece.ready && <span className="ready">{READY_LABEL}</span>}
               <p className="lb__text">{piece.text}</p>
               <dl className="lb__size">
                 <dt>Medidas</dt><dd>{piece.size || '—'}</dd>

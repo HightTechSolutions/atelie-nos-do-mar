@@ -36,6 +36,6 @@ Gift from Rafa to his girlfriend, **Sarah Fernandes** (owner of Ateliê Nós do 
 
 ## Open questions
 - Real photos/videos: originals are in `materiais/` (git-ignored; videos already muted and renamed by content). Curating them is issue #5.
-- Video `materiais/videos/macrame-antigo-painel-pronto.mp4` was named "cortar e mandar 2 seg": confirm with Rafa whether to cut a 2 s clip.
+- Video `materiais/originais/videos/macrame-antigo-painel-pronto.mp4` was named "cortar e mandar 2 seg": confirm with Rafa whether to cut a 2 s clip.
 - Custom domain (e.g. `atelienosdomar.com.br`, ~R$40/year at registro.br): Rafa decides.
 - Does she want prices on the site, or "sob encomenda" only? (Default: no prices.)

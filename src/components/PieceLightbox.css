@@ -166,6 +166,20 @@ html.lightbox-open {
   translate: 3px 3px;
   box-shadow: none;
 }
+.lb__share button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.lb__share-icon {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 .lb__share a {
   color: var(--ink);
   font-weight: 700;
@@ -298,6 +312,26 @@ html.lightbox-open {
     padding: 2.5rem 2rem;
     align-content: center;
     gap: 0.9rem;
+  }
+  /* On a computer the orange pill outweighed the piece name: a light outline pill here,
+     orange only on hover. */
+  .lb__share button {
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.45em 1em;
+    border-width: 2px;
+    background: transparent;
+    box-shadow: none;
+    transition: background-color 0.2s var(--ease);
+  }
+  .lb__share button:hover {
+    background: var(--orange);
+  }
+  .lb__share button:active {
+    translate: none;
+  }
+  .lb__share a {
+    font-size: 0.9rem;
   }
 }
 
