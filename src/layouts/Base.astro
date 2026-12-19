@@ -85,5 +85,11 @@ const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
   </head>
   <body>
     <slot />
+    {
+      /* Cloudflare Web Analytics: free, no cookies, no consent banner. Production builds only, so dev visits do not count. */
+      import.meta.env.PROD && site.analyticsToken && (
+        <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken, spa: true })} />
+      )
+    }
   </body>
 </html>

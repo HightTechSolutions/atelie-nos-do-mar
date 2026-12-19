@@ -78,6 +78,17 @@ export default function PieceLightbox({ pieces, sizeGuide, children }: Props) {
   // Leaving the page with it open (or a hot reload) must not keep the page locked.
   useEffect(() => () => announce(false), []);
 
+  // While open, the address is the piece's own page (pushed in onGridClick):
+  // the phone's back button closes it, and Web Analytics counts which bags
+  // people open. Going back to the grid's address closes the dialog.
+  useEffect(() => {
+    const onPop = () => {
+      if (dialog.current?.open && !history.state?.lightbox) dialog.current.close();
+    };
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
   function go(to: number) {
     if (!count || to === index) return;
     direction.current = Math.sign(to - index) || 1;
@@ -94,7 +105,9 @@ export default function PieceLightbox({ pieces, sizeGuide, children }: Props) {
   function onGridClick(e: MouseEvent) {
     const button = (e.target as HTMLElement).closest<HTMLElement>('[data-open-piece]');
     const target = button?.dataset.openPiece;
-    if (!button || !target || !pieces.some((p) => p.slug === target)) return;
+    const chosen = pieces.find((p) => p.slug === target);
+    if (!button || !chosen) return;
+    if (!history.state?.lightbox) history.pushState({ lightbox: true }, '', chosen.url);
     opener.current = button;
     direction.current = 0;
     setIndex(0);
@@ -103,6 +116,7 @@ export default function PieceLightbox({ pieces, sizeGuide, children }: Props) {
 
   // Fired by the browser for every way of closing: Esc, the button, the backdrop.
   function onClose() {
+    if (history.state?.lightbox) history.back(); // closed by Esc, button or backdrop: drop the piece's address
     setSlug(null);
     announce(false);
     opener.current?.focus();
@@ -251,7 +265,7 @@ export default function PieceLightbox({ pieces, sizeGuide, children }: Props) {
                   <a href={sizeGuide.dmUrl} target="_blank" rel="noopener">{sizeGuide.cta}</a>
                 </details>
               )}
-              <span className="lb__pill">{piece.material}</span>
+              {piece.material && <span className="lb__pill">{piece.material}</span>}
               <div className="lb__share">
                 <button
                   type="button"
@@ -262,7 +276,10 @@ export default function PieceLightbox({ pieces, sizeGuide, children }: Props) {
                     if (result === 'failed') toast('Não consegui compartilhar: abra a página da peça e copie o link.');
                   }}
                 >
-                  <span aria-hidden="true">↗</span> Compartilhar
+                  <svg className="lb__share-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M8 11H6a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2" />
+                  </svg>
+                  Compartilhar
                 </button>
                 <a href={piece.url}>Ver página da peça →</a>
               </div>

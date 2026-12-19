@@ -4,6 +4,8 @@ export const site = {
   instagram: 'atelienosdomar',
   instagramUrl: 'https://www.instagram.com/atelienosdomar/',
   dmUrl: 'https://ig.me/m/atelienosdomar',
+  /** Cloudflare Web Analytics site token (public, it ships in the page). Dashboard: Analytics > Web analytics. */
+  analyticsToken: '6009089947034d3f853b4d9f672baa9c',
   description:
     'Bolsas artesanais de crochê e fio de malha, feitas à mão pela Sarah em Angra dos Reis (RJ), sob encomenda e nas cores que você escolher. Envio pelos Correios.',
   tagline: 'Bolsas feitas à mão, nó por nó.',
