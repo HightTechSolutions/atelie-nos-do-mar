@@ -1,0 +1,31 @@
+# The old address (highttechsolutions.github.io/atelie-nos-do-mar/, GitHub Pages until 16/12)
+# now only redirects to https://atelienosdomar.pages.dev, keeping the path (issue #37).
+# index.html for the root, 404.html for any other old link. Run by hand once (Actions >
+# "Old address redirect" > Run workflow); run again only if the redirect pages change.
+name: Old address redirect
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  redirect:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .github/pages-redirect
+      - id: deploy
+        uses: actions/deploy-pages@v5
