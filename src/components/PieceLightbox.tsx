@@ -111,7 +111,7 @@ export default function PieceLightbox({ pieces, sizeGuide, children }: Props) {
     opener.current = button;
     direction.current = 0;
     setIndex(0);
-    setSlug(target);
+    setSlug(chosen.slug);
   }
 
   // Fired by the browser for every way of closing: Esc, the button, the backdrop.

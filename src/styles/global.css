@@ -221,6 +221,7 @@ a {
   top: 0.8rem;
   left: 0.8rem;
   z-index: 2;
+  pointer-events: none; /* sits over the photo: a tap on it still opens the lightbox */
 }
 
 /* Neo-brutalist card: outline + hard shadow. */
